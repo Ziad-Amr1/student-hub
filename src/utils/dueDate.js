@@ -15,7 +15,7 @@ const DATE_ONLY = /^(\d{4})-(\d{2})-(\d{2})$/
 // are", so it is built as LOCAL midnight on purpose instead of relying on
 // Date's UTC parse. Full ISO instants (what the Tasks form stores) fall
 // through to the normal constructor.
-const parseDueDate = (value) => {
+export const parseDueDate = (value) => {
   if (!value) return null
   const match = DATE_ONLY.exec(value)
   let date
@@ -43,7 +43,7 @@ const parseDueDate = (value) => {
 // the epoch day-line). Because the due date and "today" go through the same
 // transform, the difference is an exact whole-calendar-day value with no
 // dependency on the viewer's UTC offset or DST.
-const localDayNumber = (date) => {
+export const localDayNumber = (date) => {
   const dayStart = new Date(date.getFullYear(), date.getMonth(), date.getDate())
   return Math.floor(dayStart.getTime() / MS_PER_DAY)
 }
