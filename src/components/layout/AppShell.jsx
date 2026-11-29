@@ -14,6 +14,7 @@ import {
   ListTodo,
   NotebookPen,
   Timer,
+  Wallet,
 } from 'lucide-react'
 import { cx } from '../../utils/cx'
 import { useOffline } from '../../hooks/useRemote.js'
@@ -31,6 +32,7 @@ const NAV_ITEMS = [
   { to: '/focus', label: 'Focus', section: 'workspace', Icon: Timer },
   { to: '/grades', label: 'Grades', section: 'workspace', Icon: GraduationCap },
   { to: '/habits', label: 'Habits', section: 'workspace', Icon: CheckSquare },
+  { to: '/finances', label: 'Finances', section: 'workspace', Icon: Wallet },
   { to: '/notes', label: 'Notes', section: 'workspace', Icon: NotebookPen },
   { to: '/resources', label: 'Resources', section: 'workspace', Icon: FolderOpen },
   { to: '/library', label: 'Library', section: 'workspace', Icon: Library },
