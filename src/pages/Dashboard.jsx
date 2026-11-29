@@ -5,10 +5,12 @@ import { normalizeTaskStatus } from '../utils/taskStatus'
 import { STATUS_VISUALS } from '../constants/cardStatus'
 import { CircleCheckBig, CircleDashed, CircleDot, ListTodo } from 'lucide-react'
 import StatCard from './dashboard/StatCard'
+import DeadlineCountdown from './dashboard/DeadlineCountdown'
 import QuickTaskInput from './dashboard/QuickTaskInput'
 import QuickActions from './dashboard/QuickActions'
 import RecentTasks from './dashboard/RecentTasks'
 import LearningProgress from './dashboard/LearningProgress'
+import StudyHeatmap from './dashboard/StudyHeatmap'
 import Scratchpad from './dashboard/Scratchpad'
 
 export default function Dashboard() {
@@ -42,6 +44,7 @@ export default function Dashboard() {
           title={`${getGreeting()}!`}
           description="Your learning at a glance."
         />
+        <DeadlineCountdown />
         <QuickTaskInput />
         <QuickActions />
       </div>
@@ -60,6 +63,9 @@ export default function Dashboard() {
         <h2 className="sr-only">Recent activity</h2>
         <RecentTasks className="lg:col-span-3" />
         <LearningProgress className="lg:col-span-2" />
+      </section>
+      <section aria-label="Study consistency heatmap">
+        <StudyHeatmap />
       </section>
       <section aria-label="Quick scratchpad">
         <Scratchpad />

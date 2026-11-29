@@ -398,8 +398,9 @@ test('Note tags reject invalid input: null, non-array, and non-string elements',
   assert.deepEqual(Note.findById(created.id).tags, ['react'])
 })
 
-test('Note tags edit is a content edit that bumps updatedAt', () => {
+test('Note tags edit is a content edit that bumps updatedAt', async () => {
   const created = Note.create({ title: 'Tagged', content: 'x', tags: ['a'] })
+  await new Promise((resolve) => setTimeout(resolve, 5))
   const tagged = Note.update(created.id, { tags: ['a', 'b'] })
   assert.notEqual(tagged.updatedAt, created.updatedAt, 'adding a tag is a content edit')
 
