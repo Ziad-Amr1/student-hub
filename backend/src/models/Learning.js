@@ -8,12 +8,12 @@ const store = createStore('learning')
 // Shared domain validation rules — owned by the Model and enforced by it in
 // create()/update(). `required` fields are enforced on create; update
 // (partial) validates only the provided fields.
-export const LEARNING_CATEGORIES = ['course', 'book', 'practice', 'video', 'topic']
+export const LEARNING_CATEGORIES = ['course', 'skill', 'book', 'practice', 'video', 'topic']
 export const LEARNING_STATUSES = ['not-started', 'in-progress', 'paused', 'completed']
 
 export const LEARNING_RULES = [
   { field: 'title', required: true, type: 'string', max: 120, message: "'title' is required and must be a non-empty string (max 120 characters)." },
-  { field: 'category', required: true, type: 'string', oneOf: LEARNING_CATEGORIES, message: "'category' is required and must be one of: course, book, practice, video, topic." },
+  { field: 'category', required: true, type: 'string', oneOf: LEARNING_CATEGORIES, message: "'category' is required and must be one of: course, skill, book, practice, video, topic." },
   { field: 'status', required: true, type: 'string', oneOf: LEARNING_STATUSES, message: "'status' is required and must be one of: not-started, in-progress, paused, completed." },
   { field: 'progress', required: true, type: 'number', message: "'progress' is required and must be a number." },
   { field: 'pinned', type: 'boolean' },

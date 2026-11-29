@@ -43,7 +43,7 @@ test('creates the database file and applies the initial schema', () => {
 test('records applied migrations in schema_migrations', () => {
   const db = initDatabase({ path: dbPath })
   const rows = db.prepare('SELECT id, name, applied_at FROM schema_migrations ORDER BY id').all()
-  assert.equal(rows.length, 6)
+  assert.equal(rows.length, 7)
   assert.equal(rows[0].id, 1)
   assert.equal(rows[0].name, 'create_initial_domains')
   assert.equal(rows[1].id, 2)
@@ -56,19 +56,22 @@ test('records applied migrations in schema_migrations', () => {
   assert.equal(rows[4].name, 'add_task_category')
   assert.equal(rows[5].id, 6)
   assert.equal(rows[5].name, 'add_note_tags')
+  assert.equal(rows[6].id, 7)
+  assert.equal(rows[6].name, 'allow_skill_category_in_learning')
   assert.ok(typeof rows[0].applied_at === 'string' && rows[0].applied_at.length > 0)
   assert.ok(typeof rows[1].applied_at === 'string' && rows[1].applied_at.length > 0)
   assert.ok(typeof rows[2].applied_at === 'string' && rows[2].applied_at.length > 0)
   assert.ok(typeof rows[3].applied_at === 'string' && rows[3].applied_at.length > 0)
   assert.ok(typeof rows[4].applied_at === 'string' && rows[4].applied_at.length > 0)
   assert.ok(typeof rows[5].applied_at === 'string' && rows[5].applied_at.length > 0)
+  assert.ok(typeof rows[6].applied_at === 'string' && rows[6].applied_at.length > 0)
 })
 
 test('is idempotent when migrations are applied twice', () => {
   const db = initDatabase({ path: dbPath })
   runMigrations(db, MIGRATIONS)
   const rows = db.prepare('SELECT id FROM schema_migrations').all()
-  assert.equal(rows.length, 6)
+  assert.equal(rows.length, 7)
   assert.deepEqual(tableNames(db).sort(), [...TABLES, 'schema_migrations', 'app_meta'].sort())
 })
 
@@ -132,7 +135,7 @@ test('v5 upgrades a v1-v4 database additively and backfills nothing', () => {
   )
 
   const ids = db.prepare('SELECT id FROM schema_migrations ORDER BY id').all().map((r) => r.id)
-  assert.deepEqual(ids, [1, 2, 3, 4, 5, 6])
+  assert.deepEqual(ids, [1, 2, 3, 4, 5, 6, 7])
 })
 
 test('v5 category column is nullable and free-text (no CHECK vocabulary)', () => {
@@ -208,7 +211,7 @@ test('v6 upgrades a v1-v5 database additively and gives legacy notes an empty ta
   )
 
   const ids = db.prepare('SELECT id FROM schema_migrations ORDER BY id').all().map((r) => r.id)
-  assert.deepEqual(ids, [1, 2, 3, 4, 5, 6])
+  assert.deepEqual(ids, [1, 2, 3, 4, 5, 6, 7])
 })
 
 test('v6 tags column is a NOT NULL JSON-text array column defaulting to an empty array', () => {
@@ -235,4 +238,33 @@ test('v6 tags column is a NOT NULL JSON-text array column defaulting to an empty
   ).run()
   const stored = db.prepare("SELECT tags FROM notes WHERE id = 'default-tags'").get()
   assert.equal(stored.tags, '[" React ", "REACT", ""]', 'storage layer stores tags verbatim')
+})
+
+// --- Migration v7 allow_skill_category_in_learning --------------------------
+
+test('v7 upgrades a v1-v6 database additively and permits skill category in learning', () => {
+  const db = initDatabase({ path: dbPath, migrations: MIGRATIONS.filter((m) => m.id <= 6) })
+  db.prepare(
+    `INSERT INTO learning (id, title, category, status, progress, pinned, createdAt, updatedAt)
+     VALUES ('learn-legacy', 'Legacy course', 'course', 'in-progress', 40, 0,
+             '2026-09-01T00:00:00.000Z', '2026-09-01T00:00:00.000Z')`,
+  ).run()
+
+  runMigrations(db, MIGRATIONS)
+
+  const legacy = db.prepare('SELECT * FROM learning WHERE id = ?').get('learn-legacy')
+  assert.equal(legacy.title, 'Legacy course')
+  assert.equal(legacy.category, 'course')
+  assert.equal(legacy.progress, 40)
+
+  // Inserting 'skill' category must succeed
+  db.prepare(
+    `INSERT INTO learning (id, title, category, status, progress, pinned, createdAt, updatedAt)
+     VALUES ('learn-skill', 'System Design', 'skill', 'in-progress', 20, 0,
+             '2026-11-30T00:00:00.000Z', '2026-11-30T00:00:00.000Z')`,
+  ).run()
+
+  const skill = db.prepare('SELECT * FROM learning WHERE id = ?').get('learn-skill')
+  assert.equal(skill.title, 'System Design')
+  assert.equal(skill.category, 'skill')
 })

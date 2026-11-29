@@ -59,7 +59,7 @@ const INITIAL_SCHEMA_SQL = [
     id               TEXT PRIMARY KEY,
     title            TEXT NOT NULL,
     category         TEXT NOT NULL
-                      CHECK (category IN ('course', 'book', 'practice', 'video', 'topic')),
+                      CHECK (category IN ('course', 'skill', 'book', 'practice', 'video', 'topic')),
     status           TEXT NOT NULL
                       CHECK (status IN ('not-started', 'in-progress', 'paused', 'completed')),
     progress         INTEGER NOT NULL DEFAULT 0 CHECK (progress BETWEEN 0 AND 100),
@@ -201,6 +201,41 @@ export const MIGRATIONS = [
       db.exec(`
         ALTER TABLE notes
           ADD COLUMN tags TEXT NOT NULL DEFAULT '[]'
+      `)
+    },
+  },
+  {
+    // Skill category in learning spaces (added 2026-11-30). Expands category vocabulary
+    // to include 'skill' for competencies, practice, and skill trees.
+    id: 7,
+    name: 'allow_skill_category_in_learning',
+    up: (db) => {
+      db.exec(`
+        CREATE TABLE learning_upgrade (
+          id               TEXT PRIMARY KEY,
+          title            TEXT NOT NULL,
+          category         TEXT NOT NULL
+                            CHECK (category IN ('course', 'skill', 'book', 'practice', 'video', 'topic')),
+          status           TEXT NOT NULL
+                            CHECK (status IN ('not-started', 'in-progress', 'paused', 'completed')),
+          progress         INTEGER NOT NULL DEFAULT 0 CHECK (progress BETWEEN 0 AND 100),
+          pinned           INTEGER NOT NULL DEFAULT 0 CHECK (pinned IN (0, 1)),
+          targetHours      REAL,
+          completedHours   REAL,
+          totalPages       INTEGER,
+          videoMinutes     INTEGER,
+          relatedNotes     TEXT NOT NULL DEFAULT '[]',
+          relatedResources TEXT NOT NULL DEFAULT '[]',
+          startedAt        TEXT,
+          completedAt      TEXT,
+          createdAt        TEXT NOT NULL,
+          updatedAt        TEXT NOT NULL,
+          CHECK (status != 'completed' OR progress = 100),
+          CHECK (status != 'completed' OR completedAt IS NOT NULL)
+        );
+        INSERT INTO learning_upgrade SELECT * FROM learning;
+        DROP TABLE learning;
+        ALTER TABLE learning_upgrade RENAME TO learning;
       `)
     },
   },

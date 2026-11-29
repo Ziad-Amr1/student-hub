@@ -126,6 +126,21 @@ test('Learning create applies the completed ⇔ progress invariant', () => {
   assert.ok(inProgress.startedAt, 'entering in-progress must set startedAt')
 })
 
+test('Learning supports "skill" category and tracks practice hours', () => {
+  const skillGoal = Learning.create({
+    title: 'TypeScript Advanced Types',
+    category: 'skill',
+    status: 'in-progress',
+    progress: 25,
+    targetHours: 20,
+    completedHours: 5,
+  })
+  assert.equal(skillGoal.category, 'skill')
+  assert.equal(skillGoal.targetHours, 20)
+  assert.equal(skillGoal.completedHours, 5)
+  assert.equal(Learning.findById(skillGoal.id).category, 'skill')
+})
+
 test('Learning related-item arrays round-trip and optional fields stay undefined', () => {
   const created = Learning.create({
     title: 'Odin — React path',

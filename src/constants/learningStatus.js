@@ -12,10 +12,11 @@
 // completed (success).
 // Documented in DESIGN_SYSTEM.md (learning statuses) + AGENTS.md §4.
 
-export const LEARNING_CATEGORIES = ['course', 'book', 'practice', 'video', 'topic']
+export const LEARNING_CATEGORIES = ['course', 'skill', 'book', 'practice', 'video', 'topic']
 
 export const LEARNING_CATEGORY_LABELS = {
   course: 'Course',
+  skill: 'Skill',
   book: 'Book',
   practice: 'Practice',
   video: 'Video',
