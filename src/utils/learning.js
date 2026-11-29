@@ -130,7 +130,8 @@ export function formatLearningUnits(entry) {
     return `${completed} of ${entry.totalPages} pages`
   }
   if (entry.category === 'video' && typeof entry.videoMinutes === 'number') {
-    return formatDuration(entry.videoMinutes)
+    const watched = Math.round(((entry.progress ?? 0) / 100) * entry.videoMinutes)
+    return `${formatDuration(watched)} of ${formatDuration(entry.videoMinutes)}`
   }
   if (typeof entry.targetHours === 'number') {
     const done = entry.completedHours ?? 0

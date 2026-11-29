@@ -38,6 +38,10 @@ export default function LearningProgress({ className }) {
       const currentPages = Math.round(((item.progress || 0) / 100) * item.totalPages)
       const nextPages = Math.min(item.totalPages, Math.max(0, currentPages + unitDelta))
       nextProgress = Math.round((nextPages / item.totalPages) * 100)
+    } else if (unitType === 'minutes' && typeof item.videoMinutes === 'number' && item.videoMinutes > 0) {
+      const currentMinutes = Math.round(((item.progress || 0) / 100) * item.videoMinutes)
+      const nextMinutes = Math.min(item.videoMinutes, Math.max(0, currentMinutes + unitDelta))
+      nextProgress = Math.round((nextMinutes / item.videoMinutes) * 100)
     } else if (unitType === 'hours' && typeof item.targetHours === 'number' && item.targetHours > 0) {
       const currentHours = item.completedHours || 0
       nextCompletedHours = Math.min(item.targetHours, Math.max(0, Math.round((currentHours + unitDelta) * 10) / 10))
@@ -98,6 +102,7 @@ export default function LearningProgress({ className }) {
             )
 
             const isBook = item.category === 'book' && typeof item.totalPages === 'number' && item.totalPages > 0
+            const isVideo = item.category === 'video'
             const hasTargetHours = typeof item.targetHours === 'number' && item.targetHours > 0
 
             return (
@@ -156,6 +161,25 @@ export default function LearningProgress({ className }) {
                             +25p
                           </button>
                         </>
+                      ) : isVideo ? (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => handleUnitBump(item, 15, 'minutes')}
+                            className="rounded-md px-2 py-0.5 text-caption font-semibold border border-border bg-surface hover:bg-surface-muted hover:border-primary/50 cursor-pointer transition-colors"
+                            title="Watched 15 minutes"
+                          >
+                            +15m
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleUnitBump(item, 30, 'minutes')}
+                            className="rounded-md px-2 py-0.5 text-caption font-semibold border border-border bg-surface hover:bg-surface-muted hover:border-primary/50 cursor-pointer transition-colors"
+                            title="Watched 30 minutes"
+                          >
+                            +30m
+                          </button>
+                        </>
                       ) : hasTargetHours ? (
                         <>
                           <button
@@ -181,9 +205,9 @@ export default function LearningProgress({ className }) {
                             type="button"
                             onClick={() => handleUnitBump(item, 10, 'generic')}
                             className="rounded-md px-2 py-0.5 text-caption font-semibold border border-border bg-surface hover:bg-surface-muted hover:border-primary/50 cursor-pointer transition-colors"
-                            title="Advance progress"
+                            title="Add 10% progress"
                           >
-                            +Step
+                            +10%
                           </button>
                         </>
                       )}
