@@ -5,6 +5,7 @@ import { useProfile } from '../hooks/useProfile'
 import LearningProgressList from './profile/LearningProgressList'
 import ProfileCard from './profile/ProfileCard'
 import ProfileEditForm from './profile/ProfileEditForm'
+import DataPortability from './profile/DataPortability'
 
 export default function Profile() {
   const { profile, loading, error, save, refresh } = useProfile()
@@ -58,6 +59,7 @@ export default function Profile() {
           )}
         </div>
         <LearningProgressList />
+        <DataPortability />
       </div>
     </article>
   )

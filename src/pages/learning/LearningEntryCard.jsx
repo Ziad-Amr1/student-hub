@@ -1,6 +1,7 @@
-import { Pin, Pencil, Trash2 } from 'lucide-react'
+import { Pin, Pencil, Trash2, Sparkles } from 'lucide-react'
 import { cx } from '../../utils/cx'
 import { formatLearningUnits } from '../../utils/learning'
+import { exportLearningSpaceToNotebookLM } from '../../utils/exportNotebookLM'
 import {
   LEARNING_CATEGORY_BADGE_VARIANT,
   LEARNING_CATEGORY_LABELS,
@@ -58,6 +59,20 @@ export default function LearningEntryCard({
               </Button>
             </TooltipTrigger>
             <TooltipContent>{entry.pinned ? 'Unpin' : 'Pin'}</TooltipContent>
+          </Tooltip>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => exportLearningSpaceToNotebookLM(entry, linkedNotes, linkedResources)}
+                aria-label={`Export study pack for NotebookLM: ${entry.title}`}
+                className="text-amber-500 hover:text-amber-600"
+              >
+                <Sparkles className="w-(--icon-sm) h-(--icon-sm)" />
+              </Button>
+            </TooltipTrigger>
+            <TooltipContent>Export Study Pack (NotebookLM)</TooltipContent>
           </Tooltip>
           <Tooltip>
             <TooltipTrigger asChild>
