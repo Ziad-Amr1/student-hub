@@ -5,6 +5,7 @@ import { normalizeTaskStatus } from '../utils/taskStatus'
 import { STATUS_VISUALS } from '../constants/cardStatus'
 import { CircleCheckBig, CircleDashed, CircleDot, ListTodo } from 'lucide-react'
 import StatCard from './dashboard/StatCard'
+import QuickTaskInput from './dashboard/QuickTaskInput'
 import QuickActions from './dashboard/QuickActions'
 import RecentTasks from './dashboard/RecentTasks'
 import LearningProgress from './dashboard/LearningProgress'
@@ -40,6 +41,7 @@ export default function Dashboard() {
           title={`${getGreeting()}!`}
           description="Your learning at a glance."
         />
+        <QuickTaskInput />
         <QuickActions />
       </div>
       <section aria-label="Task statistics">

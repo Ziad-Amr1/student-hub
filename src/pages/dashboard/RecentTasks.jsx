@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ListTodo } from 'lucide-react'
+import { Check, ListTodo } from 'lucide-react'
 import { cx } from '../../utils/cx'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../components/ui/Card'
 import Badge from '../../components/ui/Badge'
@@ -16,7 +16,7 @@ const PRIORITY_BADGE_VARIANTS = {
 }
 
 export default function RecentTasks({ className }) {
-  const { tasks } = useTasks()
+  const { tasks, updateTask } = useTasks()
   const navigate = useNavigate()
   const [detailsTask, setDetailsTask] = useState(null)
   const recentTasks = [...tasks]
@@ -39,32 +39,53 @@ export default function RecentTasks({ className }) {
           </div>
         ) : (
           <ul className="flex flex-col divide-y divide-border">
-            {recentTasks.map((task) => (
-              <li key={task.id}>
-                <button
-                  type="button"
-                  onClick={() => setDetailsTask(task)}
-                  aria-label={`View details for "${task.title}"`}
-                  className={cx(
-                    '-mx-2 flex w-full items-center justify-between gap-3 rounded-md px-2 py-3 text-left cursor-pointer transition-colors',
-                    'hover:bg-surface-muted',
-                    'focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_var(--ring-soft)]'
-                  )}
-                >
-                  <span
+            {recentTasks.map((task) => {
+              const isDone = task.status === 'done'
+              return (
+                <li key={task.id} className="group flex items-center gap-2 py-1">
+                  <button
+                    type="button"
+                    onClick={async (e) => {
+                      e.stopPropagation()
+                      const nextStatus = isDone ? 'unstarted' : 'done'
+                      await updateTask(task.id, { status: nextStatus })
+                    }}
+                    aria-label={isDone ? `Mark "${task.title}" as incomplete` : `Mark "${task.title}" as complete`}
+                    title={isDone ? 'Mark incomplete' : '1-click mark complete'}
                     className={cx(
-                      'min-w-0 flex-1 truncate text-body-small font-medium',
-                      task.status === 'done' && 'text-muted-foreground line-through'
+                      'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-all cursor-pointer',
+                      isDone
+                        ? 'border-emerald-500 bg-emerald-500 text-white'
+                        : 'border-border text-transparent hover:border-emerald-500 hover:text-emerald-500/30'
                     )}
                   >
-                    {task.title}
-                  </span>
-                  <Badge variant={PRIORITY_BADGE_VARIANTS[task.priority] ?? 'outline'}>
-                    {task.priority}
-                  </Badge>
-                </button>
-              </li>
-            ))}
+                    <Check className="h-3 w-3 stroke-[3]" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setDetailsTask(task)}
+                    aria-label={`View details for "${task.title}"`}
+                    className={cx(
+                      '-mx-1 flex flex-1 min-w-0 items-center justify-between gap-3 rounded-md px-1 py-2 text-left cursor-pointer transition-colors',
+                      'hover:bg-surface-muted',
+                      'focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_var(--ring-soft)]'
+                    )}
+                  >
+                    <span
+                      className={cx(
+                        'min-w-0 flex-1 truncate text-body-small font-medium',
+                        isDone && 'text-muted-foreground line-through opacity-70'
+                      )}
+                    >
+                      {task.title}
+                    </span>
+                    <Badge variant={PRIORITY_BADGE_VARIANTS[task.priority] ?? 'outline'}>
+                      {task.priority}
+                    </Badge>
+                  </button>
+                </li>
+              )
+            })}
           </ul>
         )}
       </CardContent>
