@@ -81,6 +81,16 @@ export const DEFAULT_TRANSACTIONS = [
 ]
 
 /**
+ * Returns YYYY-MM-DD for a given date
+ */
+export function getIsoDateKey(date = new Date()) {
+  const y = date.getFullYear()
+  const m = String(date.getMonth() + 1).padStart(2, '0')
+  const d = String(date.getDate()).padStart(2, '0')
+  return `${y}-${m}-${d}`
+}
+
+/**
  * Formats a monetary number to currency string e.g. "$120.00"
  */
 export function formatCurrency(amount, currency = 'USD') {

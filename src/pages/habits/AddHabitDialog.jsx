@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import Modal from '../../components/ui/Modal'
 import Input from '../../components/ui/Input'
-import Select from '../../components/ui/Select'
+import Select from '../../components/ui/NativeSelect'
 import Button from '../../components/ui/Button'
 import { HABIT_CATEGORIES } from '../../utils/habits'
 
