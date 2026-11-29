@@ -9,6 +9,7 @@ import QuickTaskInput from './dashboard/QuickTaskInput'
 import QuickActions from './dashboard/QuickActions'
 import RecentTasks from './dashboard/RecentTasks'
 import LearningProgress from './dashboard/LearningProgress'
+import Scratchpad from './dashboard/Scratchpad'
 
 export default function Dashboard() {
   const { tasks } = useTasks()
@@ -59,6 +60,9 @@ export default function Dashboard() {
         <h2 className="sr-only">Recent activity</h2>
         <RecentTasks className="lg:col-span-3" />
         <LearningProgress className="lg:col-span-2" />
+      </section>
+      <section aria-label="Quick scratchpad">
+        <Scratchpad />
       </section>
     </div>
   )
