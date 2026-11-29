@@ -1,5 +1,15 @@
 import { Link } from 'react-router-dom'
-import { BookOpen, CalendarDays, CalendarRange, FolderOpen, Library, ListTodo, NotebookPen, Timer } from 'lucide-react'
+import {
+  BookOpen,
+  CalendarDays,
+  CalendarRange,
+  FolderOpen,
+  GraduationCap,
+  Library,
+  ListTodo,
+  NotebookPen,
+  Timer,
+} from 'lucide-react'
 import Button from '../../components/ui/Button'
 
 const ACTIONS = [
@@ -7,6 +17,7 @@ const ACTIONS = [
   { to: '/calendar', label: 'Calendar', Icon: CalendarDays },
   { to: '/schedule', label: 'Schedule', Icon: CalendarRange },
   { to: '/focus', label: 'Focus', Icon: Timer },
+  { to: '/grades', label: 'Grades', Icon: GraduationCap },
   { to: '/notes', label: 'Notes', Icon: NotebookPen },
   { to: '/resources', label: 'Resources', Icon: FolderOpen },
   { to: '/library', label: 'Library', Icon: Library },
