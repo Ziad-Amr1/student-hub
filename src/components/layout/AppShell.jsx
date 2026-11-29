@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import {
   BookOpen,
   CalendarDays,
+  CalendarRange,
   CircleUser,
   CloudOff,
   FolderOpen,
@@ -24,6 +25,7 @@ const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', section: 'workspace', Icon: LayoutDashboard },
   { to: '/tasks', label: 'Tasks', section: 'workspace', Icon: ListTodo },
   { to: '/calendar', label: 'Calendar', section: 'workspace', Icon: CalendarDays },
+  { to: '/schedule', label: 'Schedule', section: 'workspace', Icon: CalendarRange },
   { to: '/focus', label: 'Focus', section: 'workspace', Icon: Timer },
   { to: '/notes', label: 'Notes', section: 'workspace', Icon: NotebookPen },
   { to: '/resources', label: 'Resources', section: 'workspace', Icon: FolderOpen },
