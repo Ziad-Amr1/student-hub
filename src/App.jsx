@@ -4,6 +4,7 @@ import LandingPage from './pages/LandingPage'
 import Dashboard from './pages/Dashboard'
 import Tasks from './pages/Tasks'
 import Calendar from './pages/Calendar'
+import Focus from './pages/Focus'
 import Notes from './pages/Notes'
 import Resources from './pages/Resources'
 import Library from './pages/Library'
@@ -19,6 +20,7 @@ export default function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/tasks" element={<Tasks />} />
         <Route path="/calendar" element={<Calendar />} />
+        <Route path="/focus" element={<Focus />} />
         <Route path="/notes" element={<Notes />} />
         <Route path="/resources" element={<Resources />} />
         <Route path="/library" element={<Library />} />
