@@ -18,30 +18,40 @@ function SelectGroup({ ...props }) {
   return <SelectPrimitive.Group data-slot="select-group" {...props} />
 }
 
-function SelectValue({ ...props }) {
-  return <SelectPrimitive.Value data-slot="select-value" {...props} />
+function SelectValue({ className, ...props }) {
+  return (
+    <SelectPrimitive.Value
+      data-slot="select-value"
+      className={cx('inline-flex items-center leading-none truncate', className)}
+      {...props}
+    />
+  )
 }
 
-function SelectTrigger({ className, children, ...props }) {
+function SelectTrigger({ className, children, showIcon = false, ...props }) {
   return (
     <SelectPrimitive.Trigger
       data-slot="select-trigger"
       className={cx(
-        'group inline-flex items-center justify-between gap-2 rounded-md border border-input bg-surface text-sm text-foreground cursor-pointer',
-        'transition-[border-color,box-shadow] duration-150 ease-standard',
+        'group inline-flex items-center justify-between gap-2 rounded-md border border-input bg-surface text-sm text-foreground cursor-pointer h-10 px-3 py-2',
+        'transition-[border-color,box-shadow] duration-150 ease-standard leading-none',
         'focus:border-primary focus:shadow-[0_0_0_3px_var(--ring-soft)] focus:outline-none',
         'disabled:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-70',
         className
       )}
       {...props}
     >
-      {children}
-      <SelectPrimitive.Icon asChild>
-        <ChevronDown
-          aria-hidden="true"
-          className="w-(--icon-sm) h-(--icon-sm) shrink-0 text-muted-foreground opacity-60 transition-transform duration-150 ease-standard group-data-[state=open]:rotate-180"
-        />
-      </SelectPrimitive.Icon>
+      <span className="flex-1 inline-flex items-center text-left leading-none truncate">
+        {children}
+      </span>
+      {showIcon && (
+        <SelectPrimitive.Icon asChild>
+          <ChevronDown
+            aria-hidden="true"
+            className="w-(--icon-sm) h-(--icon-sm) shrink-0 text-muted-foreground opacity-60 transition-transform duration-150 ease-standard group-data-[state=open]:rotate-180"
+          />
+        </SelectPrimitive.Icon>
+      )}
     </SelectPrimitive.Trigger>
   )
 }

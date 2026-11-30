@@ -25,7 +25,7 @@ export default function WeeklyMatrix({
         return (
           <div
             key={day.key}
-            className={`flex flex-col rounded-xl border bg-card/60 backdrop-blur-xs transition-colors p-3 min-h-[380px] ${
+            className={`flex flex-col rounded-xl border bg-surface transition-colors p-3 min-h-[380px] ${
               isToday ? 'border-primary/50 shadow-xs ring-1 ring-primary/20' : 'border-border/70'
             }`}
           >

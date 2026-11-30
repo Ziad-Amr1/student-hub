@@ -6,6 +6,7 @@ import Separator from '../ui/Separator'
 
 const SECTIONS = [
   { id: 'workspace', label: 'Workspace' },
+  { id: 'resources', label: 'Study & Resources' },
   { id: 'account', label: 'Account' },
 ]
 

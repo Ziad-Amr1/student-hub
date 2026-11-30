@@ -4,17 +4,14 @@ import {
   BookOpen,
   CalendarDays,
   CalendarRange,
-  CheckSquare,
   CircleUser,
   CloudOff,
   FolderOpen,
-  GraduationCap,
   LayoutDashboard,
   Library,
   ListTodo,
   NotebookPen,
   Timer,
-  Wallet,
 } from 'lucide-react'
 import { cx } from '../../utils/cx'
 import { useOffline } from '../../hooks/useRemote.js'
@@ -25,19 +22,28 @@ import NavigationDrawer from './NavigationDrawer'
 import Container from './Container'
 
 const NAV_ITEMS = [
+  // Primary Navigation / Core Workspace
   { to: '/dashboard', label: 'Dashboard', section: 'workspace', Icon: LayoutDashboard },
   { to: '/tasks', label: 'Tasks', section: 'workspace', Icon: ListTodo },
   { to: '/calendar', label: 'Calendar', section: 'workspace', Icon: CalendarDays },
   { to: '/schedule', label: 'Schedule', section: 'workspace', Icon: CalendarRange },
   { to: '/focus', label: 'Focus', section: 'workspace', Icon: Timer },
-  { to: '/grades', label: 'Grades', section: 'workspace', Icon: GraduationCap },
-  { to: '/habits', label: 'Habits', section: 'workspace', Icon: CheckSquare },
-  { to: '/finances', label: 'Finances', section: 'workspace', Icon: Wallet },
-  { to: '/notes', label: 'Notes', section: 'workspace', Icon: NotebookPen },
-  { to: '/resources', label: 'Resources', section: 'workspace', Icon: FolderOpen },
-  { to: '/library', label: 'Library', section: 'workspace', Icon: Library },
-  { to: '/learning', label: 'Learning', section: 'workspace', Icon: BookOpen },
+  // Secondary Navigation / Knowledge & Resources
+  { to: '/notes', label: 'Notes', section: 'resources', Icon: NotebookPen },
+  { to: '/resources', label: 'Resources', section: 'resources', Icon: FolderOpen },
+  { to: '/library', label: 'Library', section: 'resources', Icon: Library },
+  { to: '/learning', label: 'Learning', section: 'resources', Icon: BookOpen },
+  // Account
   { to: '/profile', label: 'Profile', section: 'account', Icon: CircleUser },
+]
+
+// Bottom Navbar: strictly 5 core items (min 3, max 5)
+const BOTTOM_NAV_ITEMS = [
+  { to: '/dashboard', label: 'Dashboard', Icon: LayoutDashboard },
+  { to: '/tasks', label: 'Tasks', Icon: ListTodo },
+  { to: '/calendar', label: 'Calendar', Icon: CalendarDays },
+  { to: '/schedule', label: 'Schedule', Icon: CalendarRange },
+  { to: '/focus', label: 'Focus', Icon: Timer },
 ]
 
 const SIDEBAR_KEY = 'student-hub:sidebar-collapsed'
@@ -121,7 +127,7 @@ export default function AppShell() {
           <Outlet />
         </Container>
       </main>
-      <MobileNav items={NAV_ITEMS} />
+      <MobileNav items={BOTTOM_NAV_ITEMS} />
       <NavigationDrawer
         items={NAV_ITEMS}
         open={menuOpen}

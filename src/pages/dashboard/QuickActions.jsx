@@ -3,14 +3,11 @@ import {
   BookOpen,
   CalendarDays,
   CalendarRange,
-  CheckSquare,
   FolderOpen,
-  GraduationCap,
   Library,
   ListTodo,
   NotebookPen,
   Timer,
-  Wallet,
 } from 'lucide-react'
 import Button from '../../components/ui/Button'
 
@@ -19,9 +16,6 @@ const ACTIONS = [
   { to: '/calendar', label: 'Calendar', Icon: CalendarDays },
   { to: '/schedule', label: 'Schedule', Icon: CalendarRange },
   { to: '/focus', label: 'Focus', Icon: Timer },
-  { to: '/grades', label: 'Grades', Icon: GraduationCap },
-  { to: '/habits', label: 'Habits', Icon: CheckSquare },
-  { to: '/finances', label: 'Finances', Icon: Wallet },
   { to: '/notes', label: 'Notes', Icon: NotebookPen },
   { to: '/resources', label: 'Resources', Icon: FolderOpen },
   { to: '/library', label: 'Library', Icon: Library },

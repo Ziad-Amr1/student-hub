@@ -50,7 +50,7 @@ export default function DayListView({
               {count > 0 && (
                 <span
                   className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
-                    isSelected ? 'bg-primary-foreground/20 text-primary-foreground' : 'bg-card text-muted-foreground'
+                    isSelected ? 'bg-primary-foreground/20 text-primary-foreground' : 'bg-surface text-muted-foreground border border-border/40'
                   }`}
                 >
                   {count}
@@ -62,7 +62,7 @@ export default function DayListView({
       </div>
 
       {/* Selected Day Agenda Header & List */}
-      <div className="rounded-xl border border-border/80 bg-card p-4">
+      <div className="rounded-xl border border-border bg-surface p-4 shadow-xs">
         <div className="flex items-center justify-between pb-3 border-b border-border/60">
           <div>
             <h3 className="font-semibold text-base text-foreground">{activeDay.label}&apos;s Schedule</h3>

@@ -15,7 +15,7 @@ export default function ScheduleSummaryBar({ classes }) {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
       {/* Next Class Today */}
-      <div className="rounded-xl border border-border/80 bg-card p-3.5 flex items-center gap-3">
+      <div className="rounded-xl border border-border bg-surface p-3.5 flex items-center gap-3 shadow-xs">
         <div className="h-9 w-9 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
           <Clock className="h-5 w-5" />
         </div>
@@ -37,7 +37,7 @@ export default function ScheduleSummaryBar({ classes }) {
       </div>
 
       {/* Total Sessions */}
-      <div className="rounded-xl border border-border/80 bg-card p-3.5 flex items-center gap-3">
+      <div className="rounded-xl border border-border bg-surface p-3.5 flex items-center gap-3 shadow-xs">
         <div className="h-9 w-9 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
           <Calendar className="h-5 w-5" />
         </div>
@@ -52,7 +52,7 @@ export default function ScheduleSummaryBar({ classes }) {
       </div>
 
       {/* Weekly Hours */}
-      <div className="rounded-xl border border-border/80 bg-card p-3.5 flex items-center gap-3">
+      <div className="rounded-xl border border-border bg-surface p-3.5 flex items-center gap-3 shadow-xs">
         <div className="h-9 w-9 rounded-lg bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
           <BookOpen className="h-5 w-5" />
         </div>

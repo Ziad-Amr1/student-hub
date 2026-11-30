@@ -1,4 +1,11 @@
-import { BookOpen, CheckSquare, Sparkles, Folder } from 'lucide-react'
+import { BookOpen } from 'lucide-react'
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+} from '../../components/ui/Select'
 
 export default function SessionConnector({
   tasks = [],
@@ -28,40 +35,48 @@ export default function SessionConnector({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {/* Task Connector */}
         <div>
-          <label className="block text-caption font-semibold text-foreground mb-1">
+          <label className="block text-caption font-semibold text-foreground mb-1.5">
             Focusing on Task:
           </label>
-          <select
-            value={selectedTaskId || ''}
-            onChange={(e) => onSelectTaskId(e.target.value || null)}
-            className="w-full h-9 px-2.5 rounded-lg border border-input bg-surface text-caption text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+          <Select
+            value={selectedTaskId || '__none__'}
+            onValueChange={(val) => onSelectTaskId(val === '__none__' ? null : val)}
           >
-            <option value="">(None - general study)</option>
-            {activeTasks.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.title} {t.category ? `[${t.category}]` : ''}
-              </option>
-            ))}
-          </select>
+            <SelectTrigger className="w-full h-10 px-3 bg-surface border-input text-foreground">
+              <SelectValue placeholder="Select a task..." />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="__none__">(None - general study)</SelectItem>
+              {activeTasks.map((t) => (
+                <SelectItem key={t.id} value={t.id}>
+                  {t.title} {t.category ? `[${t.category}]` : ''}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
 
         {/* Learning Space Connector */}
         <div>
-          <label className="block text-caption font-semibold text-foreground mb-1">
+          <label className="block text-caption font-semibold text-foreground mb-1.5">
             Learning Course / Space:
           </label>
-          <select
-            value={selectedLearningId || ''}
-            onChange={(e) => onSelectLearningId(e.target.value || null)}
-            className="w-full h-9 px-2.5 rounded-lg border border-input bg-surface text-caption text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+          <Select
+            value={selectedLearningId || '__none__'}
+            onValueChange={(val) => onSelectLearningId(val === '__none__' ? null : val)}
           >
-            <option value="">(None - untracked)</option>
-            {learning.map((l) => (
-              <option key={l.id} value={l.id}>
-                {l.title} ({l.category})
-              </option>
-            ))}
-          </select>
+            <SelectTrigger className="w-full h-10 px-3 bg-surface border-input text-foreground">
+              <SelectValue placeholder="Select course..." />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="__none__">(None - untracked)</SelectItem>
+              {learning.map((l) => (
+                <SelectItem key={l.id} value={l.id}>
+                  {l.title} ({l.category})
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
       </div>
 

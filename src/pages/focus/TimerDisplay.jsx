@@ -1,5 +1,6 @@
-import { Play, Pause, RotateCcw, FastForward, CheckCircle2 } from 'lucide-react'
+import { Play, Pause, RotateCcw, FastForward } from 'lucide-react'
 import Button from '../../components/ui/Button'
+import { Tabs, TabsList, TabsTrigger } from '../../components/ui/Tabs'
 import { formatTimeLeft, calculateProgressPercent, FOCUS_PRESETS } from '../../utils/focus'
 import { cx } from '../../utils/cx'
 
@@ -23,29 +24,28 @@ export default function TimerDisplay({
 
   return (
     <div className="flex flex-col items-center justify-center rounded-2xl border border-border bg-surface p-6 sm:p-8 shadow-xs">
-      {/* Preset Selector Pills */}
-      <div className="flex flex-wrap items-center justify-center gap-1.5 mb-6">
-        {FOCUS_PRESETS.map((preset) => {
-          const isActive = selectedPreset.id === preset.id
-          return (
-            <button
+      {/* shadcn/ui Tabs for Preset Selector */}
+      <Tabs
+        value={selectedPreset.id}
+        onValueChange={(val) => {
+          const matched = FOCUS_PRESETS.find((p) => p.id === val)
+          if (matched && !isRunning) onSelectPreset(matched)
+        }}
+        className="mb-6"
+      >
+        <TabsList className="bg-surface-muted p-1 rounded-lg">
+          {FOCUS_PRESETS.map((preset) => (
+            <TabsTrigger
               key={preset.id}
-              type="button"
+              value={preset.id}
               disabled={isRunning}
-              onClick={() => onSelectPreset(preset)}
-              className={cx(
-                'rounded-lg px-3 py-1.5 text-caption font-semibold transition-all cursor-pointer font-mono',
-                isActive
-                  ? 'bg-primary text-primary-foreground shadow-xs'
-                  : 'bg-surface-muted text-muted-foreground hover:text-foreground hover:bg-surface-muted/80',
-                isRunning && 'opacity-50 cursor-not-allowed'
-              )}
+              className="px-3.5 py-1.5 text-xs font-semibold font-mono"
             >
               {preset.name} ({preset.workMinutes}m)
-            </button>
-          )
-        })}
-      </div>
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      </Tabs>
 
       {/* Circular Progress Ring */}
       <div className="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center mb-6">
@@ -97,12 +97,12 @@ export default function TimerDisplay({
         </div>
       </div>
 
-      {/* Main Controls */}
+      {/* Main Controls - High contrast & proper background */}
       <div className="flex items-center gap-3">
         <Button
           size="lg"
           onClick={onToggleStart}
-          className="h-11 px-8 gap-2 font-bold text-body-small min-w-[130px]"
+          className="h-11 px-8 gap-2 font-bold text-body-small min-w-[130px] bg-primary text-primary-foreground hover:bg-primary-hover shadow-xs border border-transparent"
         >
           {isRunning ? (
             <>
@@ -122,17 +122,17 @@ export default function TimerDisplay({
           size="lg"
           onClick={onReset}
           title="Reset timer"
-          className="h-11 w-11 p-0"
+          className="h-11 w-11 p-0 border border-input bg-surface text-foreground hover:bg-surface-muted"
         >
           <RotateCcw className="w-4 h-4" />
         </Button>
 
         <Button
-          variant="ghost"
+          variant="outline"
           size="lg"
           onClick={onSkip}
           title={isBreak ? 'Skip to Focus' : 'Skip to Break'}
-          className="h-11 w-11 p-0 text-muted-foreground hover:text-foreground"
+          className="h-11 w-11 p-0 border border-input bg-surface text-foreground hover:bg-surface-muted"
         >
           <FastForward className="w-4 h-4" />
         </Button>

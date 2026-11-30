@@ -37,6 +37,8 @@
 
   --color-surface: #ffffff;
   --color-surface-muted: #eef1ea;
+  --color-card: #ffffff;
+  --color-card-foreground: #263124;
 
   --color-primary: #4f6b3f;
   --color-primary-hover: #3f5a30;

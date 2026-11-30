@@ -6,6 +6,7 @@ import { Tooltip, TooltipTrigger, TooltipContent } from '../ui/Tooltip'
 
 const SECTIONS = [
   { id: 'workspace', label: 'Workspace' },
+  { id: 'resources', label: 'Study & Resources' },
   { id: 'account', label: 'Account' },
 ]
 

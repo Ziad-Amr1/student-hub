@@ -10,7 +10,7 @@ export default function ClassCard({ cls, learningCourses = [], onEdit, onDelete,
 
   return (
     <div
-      className={`group relative rounded-xl border p-3.5 transition-all duration-200 bg-card hover:border-border/80 ${colorSpec.border}`}
+      className={`group relative rounded-xl border p-3.5 transition-all duration-200 bg-surface hover:border-border/80 ${colorSpec.border}`}
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-2">
