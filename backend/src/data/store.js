@@ -91,6 +91,11 @@ export class SqliteStore {
     const result = this.db.prepare(`DELETE FROM "${this.table}" WHERE "id" = ?`).run(id)
     return result.changes > 0
   }
+
+  removeAll() {
+    const result = this.db.prepare(`DELETE FROM "${this.table}"`).run()
+    return result.changes
+  }
 }
 
 export function createStore(table) {

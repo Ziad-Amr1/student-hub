@@ -7,20 +7,13 @@ import DayListView from './schedule/DayListView'
 import AddClassDialog from './schedule/AddClassDialog'
 import ScheduleSummaryBar from './schedule/ScheduleSummaryBar'
 import { useLearning } from '../hooks/useLearning'
-import { DEFAULT_SCHEDULE, groupClassesByDay } from '../utils/schedule'
-
-const STORAGE_KEY = 'student-hub:class-schedule'
+import { useSchedule } from '../hooks/useSchedule'
+import { groupClassesByDay } from '../utils/schedule'
 
 export default function Schedule() {
   const { learning } = useLearning()
-  const [classes, setClasses] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY)
-      return saved ? JSON.parse(saved) : DEFAULT_SCHEDULE
-    } catch {
-      return DEFAULT_SCHEDULE
-    }
-  })
+  const { classes: rawClasses, createClass, updateClass, deleteClass } = useSchedule()
+  const classes = useMemo(() => rawClasses ?? [], [rawClasses])
 
   const [viewMode, setViewMode] = useState('matrix') // 'matrix' | 'list'
   const [showWeekends, setShowWeekends] = useState(false)
@@ -28,30 +21,18 @@ export default function Schedule() {
   const [editingClass, setEditingClass] = useState(null)
   const [prefilledDay, setPrefilledDay] = useState('monday')
 
-  // Save changes to localStorage
-  const persistClasses = (updated) => {
-    setClasses(updated)
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated))
-    } catch {
-      // ignore
-    }
-  }
-
-  const handleSaveClass = (classData) => {
+  const handleSaveClass = async (classData) => {
     if (editingClass) {
-      const next = classes.map((c) => (c.id === classData.id ? classData : c))
-      persistClasses(next)
+      const { id, ...patch } = classData
+      await updateClass(editingClass.id, patch)
     } else {
-      const next = [...classes, classData]
-      persistClasses(next)
+      await createClass(classData)
     }
   }
 
-  const handleDeleteClass = (id) => {
+  const handleDeleteClass = async (id) => {
     if (window.confirm('Are you sure you want to remove this class from your timetable?')) {
-      const next = classes.filter((c) => c.id !== id)
-      persistClasses(next)
+      await deleteClass(id)
     }
   }
 

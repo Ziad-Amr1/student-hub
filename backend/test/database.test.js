@@ -45,7 +45,7 @@ test('creates the database file and applies the initial schema', () => {
 test('records applied migrations in schema_migrations', () => {
   const db = initDatabase({ path: dbPath })
   const rows = db.prepare('SELECT id, name, applied_at FROM schema_migrations ORDER BY id').all()
-  assert.equal(rows.length, 8)
+  assert.equal(rows.length, 9)
   assert.equal(rows[0].id, 1)
   assert.equal(rows[0].name, 'create_initial_domains')
   assert.equal(rows[1].id, 2)
@@ -62,6 +62,8 @@ test('records applied migrations in schema_migrations', () => {
   assert.equal(rows[6].name, 'allow_skill_category_in_learning')
   assert.equal(rows[7].id, 8)
   assert.equal(rows[7].name, 'create_app_settings')
+  assert.equal(rows[8].id, 9)
+  assert.equal(rows[8].name, 'create_schedule_and_focus')
   for (const row of rows) {
     assert.ok(typeof row.applied_at === 'string' && row.applied_at.length > 0)
   }
@@ -71,7 +73,7 @@ test('is idempotent when migrations are applied twice', () => {
   const db = initDatabase({ path: dbPath })
   runMigrations(db, MIGRATIONS)
   const rows = db.prepare('SELECT id FROM schema_migrations').all()
-  assert.equal(rows.length, 8)
+  assert.equal(rows.length, 9)
   assert.deepEqual(tableNames(db).sort(), [...TABLES, 'schema_migrations', 'app_meta'].sort())
 })
 
@@ -135,7 +137,7 @@ test('v5 upgrades a v1-v4 database additively and backfills nothing', () => {
   )
 
   const ids = db.prepare('SELECT id FROM schema_migrations ORDER BY id').all().map((r) => r.id)
-  assert.deepEqual(ids, [1, 2, 3, 4, 5, 6, 7, 8])
+  assert.deepEqual(ids, [1, 2, 3, 4, 5, 6, 7, 8, 9])
 })
 
 test('v5 category column is nullable and free-text (no CHECK vocabulary)', () => {
@@ -211,7 +213,7 @@ test('v6 upgrades a v1-v5 database additively and gives legacy notes an empty ta
   )
 
   const ids = db.prepare('SELECT id FROM schema_migrations ORDER BY id').all().map((r) => r.id)
-  assert.deepEqual(ids, [1, 2, 3, 4, 5, 6, 7, 8])
+  assert.deepEqual(ids, [1, 2, 3, 4, 5, 6, 7, 8, 9])
 })
 
 test('v6 tags column is a NOT NULL JSON-text array column defaulting to an empty array', () => {
@@ -282,11 +284,12 @@ test('v8 upgrades a v1-v7 database, creates a verified pre-migration safety back
 
   const recoveryDir = join(dir, 'recovery')
   const dbAfter = initDatabase({ path: dbPath, recoveryDir })
+  const targetVersion = Math.max(...MIGRATIONS.map((m) => m.id))
 
   // 1. Verify pre-migration safety backup exists and passes integrity_check
   assert.ok(existsSync(recoveryDir), 'recovery folder must be created before migrating')
-  const backups = readdirSync(recoveryDir).filter((f) => f.startsWith('pre_migration_v7_to_v8_'))
-  assert.equal(backups.length, 1, 'expected exactly one pre-migration v7 -> v8 safety snapshot')
+  const backups = readdirSync(recoveryDir).filter((f) => f.startsWith(`pre_migration_v7_to_v${targetVersion}_`))
+  assert.equal(backups.length, 1, `expected exactly one pre-migration v7 -> v${targetVersion} safety snapshot`)
 
   const backupDb = new DatabaseSync(join(recoveryDir, backups[0]))
   const integrity = backupDb.prepare('PRAGMA integrity_check').get()

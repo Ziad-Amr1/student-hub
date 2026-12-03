@@ -6,7 +6,17 @@
 // JSON-array model fields are stored as JSON TEXT and round-tripped by the
 // Store (see JSON_COLUMNS).
 
-export const TABLES = ['tasks', 'notes', 'resources', 'learning', 'library', 'profile', 'app_settings']
+export const TABLES = [
+  'tasks',
+  'notes',
+  'resources',
+  'learning',
+  'library',
+  'profile',
+  'app_settings',
+  'schedule_classes',
+  'focus_sessions',
+]
 
 // table → JSON columns (arrays or objects) the Store must serialize/deserialize.
 // Every other column is scalar.
@@ -272,6 +282,41 @@ export const MIGRATIONS = [
           moduleConfigs       TEXT NOT NULL DEFAULT '{}',
           updatedAt           TEXT NOT NULL
         )
+      `)
+    },
+  },
+  {
+    // Schedule classes & focus sessions (Stage 3a). Unifies remaining
+    // application-data modules from localStorage into SQLite so backups and
+    // cross-session persistence cover the entire workspace.
+    id: 9,
+    name: 'create_schedule_and_focus',
+    up: (db) => {
+      db.exec(`
+        CREATE TABLE schedule_classes (
+          id TEXT PRIMARY KEY,
+          title TEXT NOT NULL,
+          day TEXT NOT NULL CHECK (day IN ('monday','tuesday','wednesday','thursday','friday','saturday','sunday')),
+          startTime TEXT NOT NULL CHECK (startTime GLOB '[0-2][0-9]:[0-5][0-9]'),
+          endTime TEXT NOT NULL CHECK (endTime GLOB '[0-2][0-9]:[0-5][0-9]'),
+          location TEXT,
+          instructor TEXT,
+          type TEXT NOT NULL DEFAULT 'lecture' CHECK (type IN ('lecture','lab','tutorial','seminar','exam')),
+          color TEXT NOT NULL DEFAULT 'blue',
+          learningId TEXT,
+          createdAt TEXT NOT NULL,
+          updatedAt TEXT NOT NULL
+        );
+        CREATE TABLE focus_sessions (
+          id TEXT PRIMARY KEY,
+          mode TEXT NOT NULL DEFAULT 'work' CHECK (mode IN ('work','break')),
+          durationMinutes INTEGER NOT NULL CHECK (durationMinutes > 0),
+          title TEXT NOT NULL,
+          learningTitle TEXT,
+          linkedTaskId TEXT,
+          linkedLearningId TEXT,
+          completedAt TEXT NOT NULL
+        );
       `)
     },
   },

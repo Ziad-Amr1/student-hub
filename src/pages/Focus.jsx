@@ -6,14 +6,15 @@ import FocusStatsCards from './focus/FocusStatsCards'
 import RecentFocusSessions from './focus/RecentFocusSessions'
 import { useTasks } from '../hooks/useTasks'
 import { useLearning } from '../hooks/useLearning'
+import { useFocusSessions } from '../hooks/useFocusSessions'
 import { FOCUS_PRESETS, minutesToStudyHours, deriveFocusStats } from '../utils/focus'
 import { playGentleChime } from '../utils/audio'
 
-const STORAGE_KEY = 'student-hub:focus-sessions'
-
 export default function Focus() {
-  const { tasks, updateTask } = useTasks()
+  const { tasks } = useTasks()
   const { learning, updateLearning } = useLearning()
+  const { sessions: rawSessions, createSession, clearSessions } = useFocusSessions()
+  const sessions = useMemo(() => rawSessions ?? [], [rawSessions])
 
   const [selectedPreset, setSelectedPreset] = useState(FOCUS_PRESETS[0])
   const [mode, setMode] = useState('work') // 'work' | 'break'
@@ -24,16 +25,6 @@ export default function Focus() {
   const [selectedTaskId, setSelectedTaskId] = useState(null)
   const [selectedLearningId, setSelectedLearningId] = useState(null)
   const [autoLogHours, setAutoLogHours] = useState(true)
-
-  // Session history
-  const [sessions, setSessions] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY)
-      return saved ? JSON.parse(saved) : []
-    } catch {
-      return []
-    }
-  })
 
   // Timer interval ref
   const timerRef = useRef(null)
@@ -83,11 +74,7 @@ export default function Focus() {
         linkedLearningId: selectedLearningId,
       }
 
-      const nextSessions = [newSession, ...sessions]
-      setSessions(nextSessions)
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(nextSessions))
-      } catch { /* ignore */ }
+      await createSession(newSession)
 
       // Auto-log completed hours to the linked Learning space
       if (linkedSpace && autoLogHours) {
@@ -145,11 +132,8 @@ export default function Focus() {
     }
   }
 
-  const handleClearHistory = () => {
-    setSessions([])
-    try {
-      localStorage.removeItem(STORAGE_KEY)
-    } catch { /* ignore */ }
+  const handleClearHistory = async () => {
+    await clearSessions()
   }
 
   const stats = useMemo(() => deriveFocusStats(sessions), [sessions])
