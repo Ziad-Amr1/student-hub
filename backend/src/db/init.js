@@ -9,10 +9,15 @@ import { MIGRATIONS } from './schema.js'
 // initialization has run.
 
 let _db = null
+let _dbPath = null
 
 export function getDatabase() {
   if (!_db) throw new Error('Database not initialized. Call initDatabase() first.')
   return _db
+}
+
+export function getDatabasePath() {
+  return _dbPath
 }
 
 export function initDatabase({ path = resolveDbPath(), migrations = MIGRATIONS, recoveryDir } = {}) {
@@ -28,6 +33,7 @@ export function initDatabase({ path = resolveDbPath(), migrations = MIGRATIONS, 
   db.exec('PRAGMA foreign_keys = OFF')
   runMigrations(db, migrations, { dbPath: path, recoveryDir })
   _db = db
+  _dbPath = path
   return db
 }
 
@@ -36,4 +42,5 @@ export function closeDatabase() {
     _db.close()
     _db = null
   }
+  _dbPath = null
 }

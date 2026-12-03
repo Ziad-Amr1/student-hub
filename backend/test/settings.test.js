@@ -14,9 +14,11 @@ let server
 let baseUrl
 
 async function apiRequest(method, path, body) {
+  const headers = { Connection: 'close' }
+  if (body !== undefined) headers['Content-Type'] = 'application/json'
   const res = await fetch(`${baseUrl}${path}`, {
     method,
-    headers: body !== undefined ? { 'Content-Type': 'application/json' } : undefined,
+    headers,
     body: body !== undefined ? JSON.stringify(body) : undefined,
   })
   return { status: res.status, body: await res.json() }
@@ -32,6 +34,7 @@ beforeEach(async () => {
 })
 
 afterEach(async () => {
+  server.closeAllConnections?.()
   await new Promise((resolve) => server.close(resolve))
   closeDatabase()
   rmSync(dir, { recursive: true, force: true })

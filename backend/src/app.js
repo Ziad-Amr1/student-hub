@@ -10,6 +10,7 @@ import profileRoutes from './routes/profile.js'
 import settingsRoutes from './routes/settings.js'
 import scheduleRoutes from './routes/schedule.js'
 import focusRoutes from './routes/focus.js'
+import backupRoutes from './routes/backups.js'
 import { notFound } from './middleware/notFound.js'
 import { errorHandler } from './middleware/errorHandler.js'
 
@@ -33,6 +34,7 @@ app.use('/api/profile', profileRoutes)
 app.use('/api/settings', settingsRoutes)
 app.use('/api/schedule', scheduleRoutes)
 app.use('/api/focus-sessions', focusRoutes)
+app.use('/api/backups', backupRoutes)
 
 app.use(notFound)
 app.use(errorHandler)
