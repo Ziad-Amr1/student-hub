@@ -12,6 +12,14 @@ export function getGreeting(date = new Date()) {
   return 'Good evening'
 }
 
+export function getGreetingKey(date = new Date()) {
+  const hour = date.getHours()
+  if (hour < 5) return 'dashboard.greetingEvening'
+  if (hour < 12) return 'dashboard.greetingMorning'
+  if (hour < 18) return 'dashboard.greetingAfternoon'
+  return 'dashboard.greetingEvening'
+}
+
 
 // export function getGreeting(
 //   date = new Date(),

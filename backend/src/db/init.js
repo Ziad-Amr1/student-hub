@@ -15,7 +15,7 @@ export function getDatabase() {
   return _db
 }
 
-export function initDatabase({ path = resolveDbPath(), migrations = MIGRATIONS } = {}) {
+export function initDatabase({ path = resolveDbPath(), migrations = MIGRATIONS, recoveryDir } = {}) {
   ensureDbDir(path)
   const db = new DatabaseSync(path)
   // WAL: local-first single-user file DB with durable commits and readers that
@@ -26,7 +26,7 @@ export function initDatabase({ path = resolveDbPath(), migrations = MIGRATIONS }
   // v1 intentionally declares no foreign keys (soft references only), so
   // enforcement stays OFF. Explicit so the intent is visible here.
   db.exec('PRAGMA foreign_keys = OFF')
-  runMigrations(db, migrations)
+  runMigrations(db, migrations, { dbPath: path, recoveryDir })
   _db = db
   return db
 }

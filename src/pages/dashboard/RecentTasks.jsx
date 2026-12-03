@@ -66,12 +66,13 @@ export default function RecentTasks({ className }) {
                     onClick={() => setDetailsTask(task)}
                     aria-label={`View details for "${task.title}"`}
                     className={cx(
-                      '-mx-1 flex flex-1 min-w-0 items-center justify-between gap-3 rounded-md px-1 py-2 text-left cursor-pointer transition-colors',
+                      '-mx-1 flex flex-1 min-w-0 items-center justify-between gap-3 rounded-md px-1 py-2 text-start cursor-pointer transition-colors',
                       'hover:bg-surface-muted',
                       'focus-visible:outline-none focus-visible:shadow-[0_0_0_3px_var(--ring-soft)]'
                     )}
                   >
                     <span
+                      dir="auto"
                       className={cx(
                         'min-w-0 flex-1 truncate text-body-small font-medium',
                         isDone && 'text-muted-foreground line-through opacity-70'

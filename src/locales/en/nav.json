@@ -1,0 +1,25 @@
+{
+  "sections": {
+    "workspace": "Workspace",
+    "resources": "Study & Resources",
+    "account": "Account"
+  },
+  "dashboard": "Dashboard",
+  "tasks": "Tasks",
+  "calendar": "Calendar",
+  "schedule": "Schedule",
+  "focus": "Focus",
+  "notes": "Notes",
+  "resources": "Resources",
+  "library": "Library",
+  "learning": "Learning",
+  "profile": "Profile",
+  "settings": "Settings",
+  "openMenu": "Open navigation menu",
+  "closeMenu": "Close navigation menu",
+  "menuTitle": "Menu",
+  "collapseSidebar": "Collapse",
+  "expandSidebar": "Expand sidebar",
+  "primaryAria": "Primary",
+  "mobileAria": "Mobile navigation"
+}

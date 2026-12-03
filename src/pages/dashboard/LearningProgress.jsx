@@ -133,7 +133,7 @@ export default function LearningProgress({ className }) {
                   )}
 
                   {!isCompleted ? (
-                    <div className="flex items-center gap-1.5 font-mono ml-auto">
+                    <div className="flex items-center gap-1.5 font-mono ms-auto">
                       {isBook ? (
                         <>
                           <button
@@ -222,7 +222,7 @@ export default function LearningProgress({ className }) {
                       </button>
                     </div>
                   ) : (
-                    <span className="text-caption text-emerald-600 dark:text-emerald-400 font-bold ml-auto flex items-center gap-1">
+                    <span className="text-caption text-emerald-600 dark:text-emerald-400 font-bold ms-auto flex items-center gap-1">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>Completed</span>
                     </span>
@@ -256,11 +256,9 @@ export default function LearningProgress({ className }) {
       </CardContent>
       {items.length > 0 && (
         <CardFooter className="justify-end pt-2">
-          <Button asChild variant="ghost" size="sm">
-            <Link to="/learning" className="flex items-center gap-1">
-              <span>View all learning spaces</span>
-              <ChevronRight className="w-4 h-4" />
-            </Link>
+          <Button as={Link} to="/learning" variant="ghost" size="sm">
+            <span>View all learning spaces</span>
+            <ChevronRight className="w-4 h-4 rtl:scale-x-[-1]" />
           </Button>
         </CardFooter>
       )}

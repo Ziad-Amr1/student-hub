@@ -93,11 +93,12 @@ export default function Scratchpad({ className }) {
       </CardHeader>
       <CardContent className="flex-1 pb-3">
         <textarea
+          dir="auto"
           value={content}
           onChange={handleChange}
           rows={4}
           placeholder="Jot down a quick thought, link, or snippet..."
-          className="w-full resize-none rounded-lg border border-border bg-surface p-3 text-body-small text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none focus:shadow-[0_0_0_3px_var(--ring-soft)] transition-all font-sans"
+          className="w-full resize-none rounded-lg border border-border bg-surface p-3 text-body-small text-foreground text-start bidi-plaintext placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none focus:shadow-[0_0_0_3px_var(--ring-soft)] transition-all font-sans"
         />
       </CardContent>
       <CardFooter className="flex justify-between items-center pt-0 border-t-0">

@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
 
 /* ============================================================
    Huby — application stylesheet (single CSS entry)
@@ -16,14 +17,14 @@
                   utilities (bg-primary, rounded-lg, shadow-md…).
      2. @layer base → global element styles Preflight does not
                   cover (body voice, heading scale, #root,
-                  focus-visible ring, reduced-motion guard).
-     3. @utility text-* → the four typography helpers kept under
-                  their established class names.
+                  focus-visible ring, reduced-motion guard) plus
+                  semantic Dark Theme overrides on [data-theme="dark"] / .dark.
+     3. @utility → typography, concentric corners, BiDi, and scrollbar helpers.
    ============================================================ */
 
 @theme {
   /* ----------------------------------------------------------
-     COLOR — semantic palette (light theme only for now)
+     COLOR — semantic palette (light theme defaults; dark overrides below)
      Base hues: sage green (primary), muted teal (accent),
      warm stone (secondary/neutral) — an organic, calm palette
      suited to a student productivity app.
@@ -39,6 +40,21 @@
   --color-surface-muted: #eef1ea;
   --color-card: #ffffff;
   --color-card-foreground: #263124;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #263124;
+
+  --color-sidebar: #ffffff;
+  --color-sidebar-foreground: #263124;
+  --color-sidebar-border: #d7ded0;
+  --color-sidebar-accent: #e4eadc;
+  --color-sidebar-accent-foreground: #33452a;
+  --color-sidebar-ring: #3f5a30;
+
+  --color-chart-1: #4f6b3f;
+  --color-chart-2: #4f6360;
+  --color-chart-3: #4a6b8a;
+  --color-chart-4: #b8863b;
+  --color-chart-5: #7d6b91;
 
   --color-primary: #4f6b3f;
   --color-primary-hover: #3f5a30;
@@ -52,6 +68,7 @@
   --color-secondary-foreground: #2b3129;
 
   --color-accent: #4f6360;
+  --color-accent-hover: #3f514e;
   --color-accent-strong: #33413e;
   --color-accent-soft: #dce6e4;
   --color-accent-foreground: #ffffff;
@@ -110,6 +127,8 @@
     system-ui,
     -apple-system,
     'Segoe UI',
+    'IBM Plex Sans Arabic',
+    'Tahoma',
     Roboto,
     'Helvetica Neue',
     Arial,
@@ -200,7 +219,8 @@
      Reference via z-(--z-*) utilities in Tailwind v4. */
   --z-toolbar: 5;      /* sticky ModuleToolbar — below navbar */
   --z-nav: 10;         /* sticky Navbar */
-  --z-dropdown: 50;    /* Select listboxes + Popover/Tooltip overlays — above nav, below skip link */
+  --z-action-bar: 30;  /* sticky Settings unsaved bar — above nav, below dialogs/dropdowns */
+  --z-dropdown: 50;    /* Select listboxes + Dialog/Popover/Tooltip overlays — above action bar, below skip link */
   --z-skip-link: 100;  /* skip-to-content link */
 
   /* ----------------------------------------------------------
@@ -236,11 +256,125 @@
 }
 
 /* ============================================================
-   Global foundation — what Preflight does not provide.
+   Global foundation & Dark Theme token overrides.
    ============================================================ */
 @layer base {
+  :root {
+    color-scheme: light;
+    --font-active: var(--font-sans);
+  }
+
+  :root[data-font="default"] {
+    --font-active: var(--font-sans);
+  }
+
+  :root[data-font="arabic"] {
+    --font-active: 'IBM Plex Sans Arabic', 'Cairo', 'Tajawal', 'Tahoma', system-ui, sans-serif;
+  }
+
+  :root[data-font="editorial"] {
+    --font-active: 'Georgia', 'Amiri', 'Times New Roman', serif;
+  }
+
+  :root[data-font="mono"] {
+    --font-active: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  :root[data-font-size="sm"] {
+    font-size: 14px;
+  }
+
+  :root[data-font-size="md"] {
+    font-size: 16px;
+  }
+
+  :root[data-font-size="lg"] {
+    font-size: 17.5px;
+  }
+
+  :root[data-theme="dark"],
+  :root.dark {
+    color-scheme: dark;
+
+    --color-background: #111512;
+    --color-foreground: #e9eee7;
+
+    --color-surface: #181d19;
+    --color-surface-muted: #212822;
+    --color-card: #181d19;
+    --color-card-foreground: #e9eee7;
+    --color-popover: #1c221d;
+    --color-popover-foreground: #e9eee7;
+
+    --color-sidebar: #181d19;
+    --color-sidebar-foreground: #e9eee7;
+    --color-sidebar-border: #2e382f;
+    --color-sidebar-accent: #23311f;
+    --color-sidebar-accent-foreground: #b4d4a0;
+    --color-sidebar-ring: #7ca366;
+
+    --color-chart-1: #7ca366;
+    --color-chart-2: #6c8e88;
+    --color-chart-3: #6d96bd;
+    --color-chart-4: #d4a14c;
+    --color-chart-5: #a792bf;
+
+    --color-primary: #7ca366;
+    --color-primary-hover: #8db377;
+    --color-primary-strong: #b4d4a0;
+    --color-primary-soft: #23311f;
+    --color-primary-foreground: #0e140d;
+
+    --color-secondary: #262e27;
+    --color-secondary-hover: #303a31;
+    --color-secondary-strong: #d5ded2;
+    --color-secondary-foreground: #e4ebe2;
+
+    --color-accent: #6c8e88;
+    --color-accent-hover: #7da09a;
+    --color-accent-strong: #a7c7c2;
+    --color-accent-soft: #1d2d2a;
+    --color-accent-foreground: #0f1615;
+
+    --color-muted: #212822;
+    --color-muted-foreground: #9fab9c;
+
+    --color-border: #2e382f;
+    --color-input: #414f42;
+    --color-ring: #7ca366;
+    --ring-soft: rgba(124, 163, 102, 0.25);
+    --ring-destructive-soft: rgba(224, 108, 108, 0.25);
+
+    --color-success: #6fa352;
+    --color-success-strong: #a4d489;
+    --color-success-soft: #1d2e18;
+
+    --color-warning: #d4a14c;
+    --color-warning-strong: #f0c97d;
+    --color-warning-soft: #312614;
+
+    --color-destructive: #d95d5d;
+    --color-destructive-hover: #e37272;
+    --color-destructive-strong: #f2a1a1;
+    --color-destructive-soft: #361c1c;
+    --color-destructive-foreground: #ffffff;
+
+    --color-info: #6d96bd;
+    --color-info-strong: #a5c6e5;
+    --color-info-soft: #1a2836;
+
+    --color-scrim: rgba(6, 9, 7, 0.68);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 2px 10px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 8px 28px rgba(0, 0, 0, 0.55);
+
+    --scrollbar-hub-thumb: var(--color-border);
+    --scrollbar-hub-thumb-hover: var(--color-input);
+  }
+
   body {
-    font-family: var(--font-sans);
+    font-family: var(--font-active, var(--font-sans));
     font-size: var(--font-size-body);
     line-height: var(--line-height-body);
     background-color: var(--color-background);
@@ -346,4 +480,31 @@
   &::-webkit-scrollbar-thumb:hover {
     background-color: var(--scrollbar-hub-thumb-hover);
   }
+}
+
+/* ---------- Concentric corner utilities (Option B parity) ----------
+   Corner-coupled and structural nested containers compute:
+     R_inner = max(R_outer - B - P, R_outer / 2)
+   Detached controls (Button, Input, Textarea, SelectTrigger) intentionally
+   retain their natural rounded-md (--radius-md) and must NEVER apply
+   concentric-inner. */
+@utility concentric-outer {
+  --concentric-inner-r: max(
+    calc(var(--concentric-outer-r, var(--radius-lg)) - var(--concentric-border, 1px) - var(--concentric-pad, 0px)),
+    calc(var(--concentric-outer-r, var(--radius-lg)) / 2)
+  );
+}
+
+@utility concentric-inner {
+  border-radius: var(--concentric-inner-r, var(--radius-md));
+}
+
+/* ---------- BiDi & Mixed Arabic/English text helpers ---------- */
+@utility bidi-plaintext {
+  unicode-bidi: plaintext;
+}
+
+@utility bidi-isolate-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
 }

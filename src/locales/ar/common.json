@@ -1,0 +1,23 @@
+{
+  "appName": "هيوبي",
+  "loading": "جاري التحميل...",
+  "save": "حفظ",
+  "saving": "جاري الحفظ...",
+  "saved": "تم الحفظ",
+  "cancel": "إلغاء",
+  "reset": "إعادة ضبط",
+  "close": "إغلاق",
+  "enabled": "مفعّل",
+  "disabled": "معطّل",
+  "planned": "وحدة قادمة",
+  "ltr": "من اليسار إلى اليمين (LTR)",
+  "rtl": "من اليمين إلى اليسار (RTL)",
+  "offlineBanner": "معاينة دون اتصال — تعذر الوصول إلى خادم Huby، لذا تظهر بيانات نموذجية ولن يتم حفظ التغييرات.",
+  "skipToContent": "التخطي إلى المحتوى",
+  "itemsCount_zero": "لا توجد عناصر",
+  "itemsCount_one": "عنصر واحد",
+  "itemsCount_two": "عنصران",
+  "itemsCount_few": "{{count}} عناصر",
+  "itemsCount_many": "{{count}} عنصرًا",
+  "itemsCount_other": "{{count}} عنصر"
+}

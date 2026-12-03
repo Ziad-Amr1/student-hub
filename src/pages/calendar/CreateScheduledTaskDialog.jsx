@@ -68,7 +68,7 @@ export default function CreateScheduledTaskDialog({
     >
       <div className="flex flex-col gap-4">
         {error && (
-          <p className="text-caption font-semibold text-rose-500 bg-rose-500/10 p-2 rounded-lg border border-rose-500/20">
+          <p className="text-caption font-semibold text-rose-600 dark:text-rose-400 bg-rose-500/10 p-2 rounded-lg border border-rose-500/20">
             {error}
           </p>
         )}

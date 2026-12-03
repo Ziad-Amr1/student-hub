@@ -1,10 +1,44 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr" data-theme="light" data-font="default" data-font-size="md">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Huby — Your Personal Hub for Students</title>
     <link rel="icon" type="image/png" href="%BASE_URL%favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+    />
+    <script>
+      ;(function () {
+        try {
+          var raw = localStorage.getItem('student-hub:settings-bootstrap')
+          var saved = raw ? JSON.parse(raw) : {}
+          var root = document.documentElement
+          var themePref = saved.theme || 'system'
+          var prefersDark =
+            typeof window !== 'undefined' &&
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches
+          var resolvedTheme =
+            themePref === 'dark' || (themePref === 'system' && prefersDark) ? 'dark' : 'light'
+          var langPref = saved.language || 'system'
+          var navLang =
+            typeof navigator !== 'undefined' && navigator.language ? navigator.language.toLowerCase() : 'en'
+          var resolvedLocale =
+            langPref === 'ar' || (langPref === 'system' && navLang.indexOf('ar') === 0) ? 'ar' : 'en'
+          root.dataset.theme = resolvedTheme
+          root.lang = resolvedLocale
+          root.dir = resolvedLocale === 'ar' ? 'rtl' : 'ltr'
+          root.dataset.font = saved.font || 'default'
+          root.dataset.fontSize = saved.fontSize || 'md'
+        } catch (e) {
+          // Safe fallback to default HTML attributes
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

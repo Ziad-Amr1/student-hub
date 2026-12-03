@@ -7,6 +7,7 @@ import resourceRoutes from './routes/resource.js'
 import learningRoutes from './routes/learning.js'
 import libraryRoutes from './routes/library.js'
 import profileRoutes from './routes/profile.js'
+import settingsRoutes from './routes/settings.js'
 import { notFound } from './middleware/notFound.js'
 import { errorHandler } from './middleware/errorHandler.js'
 
@@ -27,6 +28,7 @@ app.use('/api/resources', resourceRoutes)
 app.use('/api/learning', learningRoutes)
 app.use('/api/library', libraryRoutes)
 app.use('/api/profile', profileRoutes)
+app.use('/api/settings', settingsRoutes)
 
 app.use(notFound)
 app.use(errorHandler)

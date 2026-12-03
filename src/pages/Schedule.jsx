@@ -81,7 +81,7 @@ export default function Schedule() {
         description="Weekly timetable for lectures, laboratory sessions, and tutorials."
         actions={
           <Button variant="primary" onClick={handleOpenAdd}>
-            <Plus className="h-4 w-4 mr-1.5" />
+            <Plus className="h-4 w-4 me-1.5" />
             Add Class
           </Button>
         }
@@ -91,13 +91,13 @@ export default function Schedule() {
 
       {/* View Switcher & Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-        <div className="flex items-center gap-1.5 rounded-lg border border-border/80 p-1 bg-muted/40">
+        <div className="concentric-outer [--concentric-outer-r:var(--radius-lg)] [--concentric-border:1px] [--concentric-pad:4px] flex items-center gap-1.5 rounded-lg border border-border/80 p-1 bg-muted/40">
           <button
             type="button"
             onClick={() => setViewMode('matrix')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+            className={`concentric-inner inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
               viewMode === 'matrix'
-                ? 'bg-card text-foreground shadow-xs font-semibold'
+                ? 'bg-surface text-foreground shadow-xs font-semibold'
                 : 'text-muted-foreground hover:text-foreground'
             }`}
           >
@@ -107,9 +107,9 @@ export default function Schedule() {
           <button
             type="button"
             onClick={() => setViewMode('list')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${
+            className={`concentric-inner inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
               viewMode === 'list'
-                ? 'bg-card text-foreground shadow-xs font-semibold'
+                ? 'bg-surface text-foreground shadow-xs font-semibold'
                 : 'text-muted-foreground hover:text-foreground'
             }`}
           >

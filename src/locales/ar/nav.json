@@ -1,0 +1,25 @@
+{
+  "sections": {
+    "workspace": "مساحة العمل",
+    "resources": "الدراسة والمصادر",
+    "account": "الحساب"
+  },
+  "dashboard": "الرئيسية",
+  "tasks": "المهام",
+  "calendar": "التقويم",
+  "schedule": "الجدول الدراسي",
+  "focus": "التركيز",
+  "notes": "الملاحظات",
+  "resources": "المصادر",
+  "library": "المكتبة",
+  "learning": "التعلّم",
+  "profile": "الملف الشخصي",
+  "settings": "الإعدادات",
+  "openMenu": "فتح قائمة التنقل",
+  "closeMenu": "إغلاق قائمة التنقل",
+  "menuTitle": "القائمة",
+  "collapseSidebar": "طي القائمة",
+  "expandSidebar": "توسيع الشريط الجانبي",
+  "primaryAria": "التنقل الرئيسي",
+  "mobileAria": "تنقل الجوال"
+}

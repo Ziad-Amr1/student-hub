@@ -12,7 +12,7 @@ const VARIANT_CLASSES = {
 }
 
 const BASE_CLASSES =
-  'inline-flex items-center gap-1 w-fit px-3 py-[calc(var(--space-1)/2)] rounded-full border text-(--font-size-caption) leading-small font-semibold'
+  'inline-flex items-center gap-1 w-fit whitespace-nowrap shrink-0 px-3 py-[calc(var(--space-1)/2)] rounded-full border text-(--font-size-caption) leading-small font-semibold'
 
 const SIZE_CLASSES = {
   // sm: compact card metadata badges — small breathing room derived from the

@@ -1,6 +1,8 @@
 import { cx } from '../../utils/cx'
 
-const CARD_CLASSES = 'flex flex-col gap-4 bg-surface border border-border rounded-lg shadow-sm p-6'
+const CARD_CLASSES =
+  'concentric-outer [--concentric-outer-r:var(--radius-lg)] [--concentric-border:1px] [--concentric-pad:24px] ' +
+  'flex flex-col gap-4 bg-surface border border-border rounded-lg shadow-sm p-6'
 
 export function Card({ className, children, ...rest }) {
   return (

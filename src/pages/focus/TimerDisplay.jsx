@@ -87,7 +87,7 @@ export default function TimerDisplay({
             {isBreak ? '☕ Rest Break' : '🎯 Study Focus'}
           </span>
 
-          <span className="text-4xl sm:text-5xl font-mono font-bold tracking-tight text-foreground select-none">
+          <span className="bidi-isolate-ltr text-4xl sm:text-5xl font-mono font-bold tracking-tight text-foreground select-none">
             {formatTimeLeft(timeLeft)}
           </span>
 
@@ -119,22 +119,22 @@ export default function TimerDisplay({
 
         <Button
           variant="outline"
-          size="lg"
+          size="icon"
           onClick={onReset}
           title="Reset timer"
-          className="h-11 w-11 p-0 border border-input bg-surface text-foreground hover:bg-surface-muted"
+          className="h-11 w-11 border border-input bg-surface text-foreground hover:bg-surface-muted"
         >
           <RotateCcw className="w-4 h-4" />
         </Button>
 
         <Button
           variant="outline"
-          size="lg"
+          size="icon"
           onClick={onSkip}
           title={isBreak ? 'Skip to Focus' : 'Skip to Break'}
-          className="h-11 w-11 p-0 border border-input bg-surface text-foreground hover:bg-surface-muted"
+          className="h-11 w-11 border border-input bg-surface text-foreground hover:bg-surface-muted"
         >
-          <FastForward className="w-4 h-4" />
+          <FastForward className="w-4 h-4 rtl:scale-x-[-1]" />
         </Button>
       </div>
     </div>

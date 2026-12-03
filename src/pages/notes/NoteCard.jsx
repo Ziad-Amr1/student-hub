@@ -21,12 +21,12 @@ export default function NoteCard({ note, onEdit, onTogglePin, onDelete }) {
     >
       <div className="space-y-2">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-base font-bold text-foreground truncate">{note.title}</h3>
+          <h3 dir="auto" className="text-base font-bold text-foreground truncate">{note.title}</h3>
           <div className="flex items-center gap-2 shrink-0">
             {note.category && <Badge variant="secondary">{note.category}</Badge>}
           </div>
         </div>
-        <p className="text-body-small text-muted-foreground whitespace-pre-wrap wrap-anywhere">{preview}</p>
+        <p dir="auto" className="text-body-small text-muted-foreground whitespace-pre-wrap wrap-anywhere">{preview}</p>
         {note.tags && note.tags.length > 0 && (
           <ul className="flex flex-wrap gap-1.5" aria-label="Note tags">
             {note.tags.map((tag) => (

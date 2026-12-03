@@ -30,7 +30,7 @@ export default function WeeklyMatrix({
             }`}
           >
             {/* Day Header */}
-            <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-border/50">
+            <div className="flex flex-wrap items-center justify-between gap-1.5 pb-2.5 mb-2.5 border-b border-border/50">
               <div className="flex items-center gap-2">
                 <span className="font-semibold text-sm text-foreground">{day.label}</span>
                 {isToday && (
@@ -39,7 +39,7 @@ export default function WeeklyMatrix({
                   </span>
                 )}
               </div>
-              <span className="text-xs text-muted-foreground font-mono font-medium">
+              <span className="text-xs text-muted-foreground font-mono font-medium whitespace-nowrap shrink-0">
                 {classes.length} {classes.length === 1 ? 'class' : 'classes'}
               </span>
             </div>
@@ -79,7 +79,7 @@ export default function WeeklyMatrix({
                   onClick={() => onAddForDay(day.key)}
                   className="w-full text-xs text-muted-foreground hover:text-foreground h-8"
                 >
-                  <Plus className="h-3.5 w-3.5 mr-1" />
+                  <Plus className="h-3.5 w-3.5 me-1" />
                   Add Class
                 </Button>
               </div>

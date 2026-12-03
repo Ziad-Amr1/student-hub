@@ -19,7 +19,7 @@ import { cx } from '../../utils/cx'
 // trailing caption (e.g. "3 linked") that stays visible while collapsed.
 const TRIGGER_CLASSES =
   'flex w-full items-center justify-between gap-3 rounded-md px-3 py-2 ' +
-  'text-left cursor-pointer bg-surface-muted border border-border ' +
+  'text-start cursor-pointer bg-surface-muted border border-border ' +
   'transition-[background-color,border-color] duration-150 ease-standard ' +
   'hover:bg-secondary focus-visible:border-primary ' +
   'focus-visible:shadow-[0_0_0_3px_var(--ring-soft)] focus-visible:outline-none'

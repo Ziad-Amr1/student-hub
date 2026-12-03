@@ -37,17 +37,19 @@ export default function QuickTaskInput({ className }) {
       )}
       aria-label="Quick task creation"
     >
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center text-muted-foreground pl-1">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center text-muted-foreground ps-1">
         <ListTodo className="h-4 w-4 text-primary" aria-hidden="true" />
       </div>
 
       <input
         type="text"
+        dir="auto"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
         placeholder="Quick capture: what needs to get done? (Press Enter)"
         className={cx(
           FIELD_CONTROL_CLASSES,
+          'text-start bidi-plaintext',
           'flex-1 border-0 bg-transparent py-1.5 px-1 shadow-none focus:border-0 focus:shadow-none min-w-[200px]'
         )}
         disabled={isSubmitting}

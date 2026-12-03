@@ -53,7 +53,7 @@ export default function ClassCard({ cls, learningCourses = [], onEdit, onDelete,
       <div className="mt-2.5 space-y-1.5 text-xs text-muted-foreground">
         <div className="flex items-center gap-1.5 font-medium text-foreground/80">
           <Clock className="h-3.5 w-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />
-          <span>{formatTimeRange(cls.startTime, cls.endTime)}</span>
+          <span className="bidi-isolate-ltr">{formatTimeRange(cls.startTime, cls.endTime)}</span>
         </div>
 
         {cls.location && (

@@ -1,6 +1,8 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { DayPicker } from 'react-day-picker'
+import { ar, enUS } from 'date-fns/locale'
 import { cx } from '../../utils/cx'
+import { useDocumentDir } from '../../hooks/useDocumentDir'
 
 // Shared shadcn-style Calendar primitive — JS port of the shadcn/ui calendar
 // rebuilt on the installed react-day-picker v10 API and Huby tokens. Content
@@ -32,15 +34,20 @@ function Chevron({ orientation, className, ...props }) {
   return (
     <Icon
       aria-hidden="true"
-      className={cx('w-(--icon-sm) h-(--icon-sm)', className)}
+      className={cx('w-(--icon-sm) h-(--icon-sm) rtl:scale-x-[-1]', className)}
       {...props}
     />
   )
 }
 
-export default function Calendar({ className, classNames, showOutsideDays = true, ...props }) {
+export default function Calendar({ className, classNames, showOutsideDays = true, dir, locale, ...props }) {
+  const docDir = useDocumentDir()
+  const resolvedDir = dir ?? docDir
+  const resolvedLocale = locale ?? (resolvedDir === 'rtl' ? ar : enUS)
   return (
     <DayPicker
+      dir={resolvedDir}
+      locale={resolvedLocale}
       showOutsideDays={showOutsideDays}
       className={cx('p-3', className)}
       classNames={{
@@ -49,8 +56,8 @@ export default function Calendar({ className, classNames, showOutsideDays = true
         month_caption: 'flex justify-center pt-1 relative items-center w-full',
         caption_label: 'text-sm font-medium',
         nav: 'flex items-center gap-1',
-        button_previous: cx(NAV_BUTTON_CLASSES, 'left-1'),
-        button_next: cx(NAV_BUTTON_CLASSES, 'right-1'),
+        button_previous: cx(NAV_BUTTON_CLASSES, 'start-1'),
+        button_next: cx(NAV_BUTTON_CLASSES, 'end-1'),
         month_grid: 'w-full border-collapse',
         weekdays: 'flex',
         weekday: 'text-muted-foreground rounded-md w-8 font-normal text-caption text-center',

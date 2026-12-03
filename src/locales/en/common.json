@@ -1,0 +1,20 @@
+{
+  "appName": "Huby",
+  "loading": "Loading...",
+  "save": "Save",
+  "saving": "Saving...",
+  "saved": "Saved",
+  "cancel": "Cancel",
+  "reset": "Reset",
+  "close": "Close",
+  "enabled": "Enabled",
+  "disabled": "Disabled",
+  "planned": "Planned Module",
+  "ltr": "Left-to-Right (LTR)",
+  "rtl": "Right-to-Left (RTL)",
+  "offlineBanner": "Offline preview — the Huby backend isn't reachable, so you're seeing sample data. Changes won't be saved.",
+  "skipToContent": "Skip to content",
+  "itemsCount_zero": "{{count}} items",
+  "itemsCount_one": "{{count}} item",
+  "itemsCount_other": "{{count}} items"
+}

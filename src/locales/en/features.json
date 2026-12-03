@@ -1,0 +1,26 @@
+{
+  "finance": {
+    "title": "Finance & Subscriptions",
+    "description": "Track fixed/variable student expenses and recurring subscriptions without double-counting."
+  },
+  "dictionary": {
+    "title": "Language Dictionary",
+    "description": "Collect vocabulary, translations, examples, and learning status across courses."
+  },
+  "flashcards": {
+    "title": "Spaced-Repetition Flashcards",
+    "description": "Review study concepts or vocabulary decks with smart due-card scheduling."
+  },
+  "podcasts": {
+    "title": "Podcast Collection",
+    "description": "Save podcasts, episodes, listening status, and personal highlights inside Library."
+  },
+  "voiceNotes": {
+    "title": "Voice Recording in Notes",
+    "description": "Capture and attach audio recordings directly inside your study notes."
+  },
+  "weather": {
+    "title": "5-Day Weather Widget",
+    "description": "View yesterday's recorded conditions alongside a compact 4-day forecast on your dashboard."
+  }
+}

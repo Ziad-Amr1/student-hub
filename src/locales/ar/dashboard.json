@@ -1,0 +1,24 @@
+{
+  "greetingMorning": "صباح الخير",
+  "greetingAfternoon": "مساء الخير",
+  "greetingEvening": "مساء الخير",
+  "subtitle": "نظرة سريعة على مسار تعلّمك.",
+  "statsAria": "إحصائيات المهام",
+  "recentActivityAria": "المهام الأخيرة وتقدّم التعلّم",
+  "heatmapAria": "خريطة انتظام الدراسة",
+  "scratchpadAria": "المسودة السريعة",
+  "stats": {
+    "total": "إجمالي المهام",
+    "unstarted": "لم تبدأ",
+    "inProgress": "قيد التنفيذ",
+    "completed": "مكتملة",
+    "activeBadge": "نشطة",
+    "keepGoingBadge": "استمر"
+  },
+  "tasksSummary_zero": "لا توجد مهام بعد",
+  "tasksSummary_one": "مهمة واحدة",
+  "tasksSummary_two": "مهمتان",
+  "tasksSummary_few": "{{count}} مهام",
+  "tasksSummary_many": "{{count}} مهمة",
+  "tasksSummary_other": "{{count}} مهمة"
+}

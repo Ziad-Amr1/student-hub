@@ -6,7 +6,7 @@ export default function NativeSelect({ className, children, ...props }) {
     <select
       className={cx(
         FIELD_CONTROL_CLASSES,
-        'appearance-none bg-none cursor-pointer text-sm leading-normal flex items-center',
+        'appearance-none bg-none cursor-pointer text-sm text-start leading-normal flex items-center',
         className
       )}
       {...props}

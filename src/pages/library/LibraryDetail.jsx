@@ -68,7 +68,7 @@ export default function LibraryDetail({ id, entry, linkedResources = [], linkedL
           )}
           {entry.quotes.length > 0 && (
             <Section title="Quotes">
-              <blockquote className="flex flex-col gap-1.5 pl-3 border-l-2 border-accent/40">
+              <blockquote className="flex flex-col gap-1.5 ps-3 border-s-2 border-accent/40">
                 {entry.quotes.map((quote, index) => (
                   <p key={index} className="text-body-small text-foreground wrap-anywhere">
                     &ldquo;{quote}&rdquo;

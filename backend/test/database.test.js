@@ -1,8 +1,10 @@
 import { test, beforeEach, afterEach } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, rmSync, existsSync } from 'node:fs'
+import { copyFileSync, mkdtempSync, readdirSync, rmSync, existsSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { DatabaseSync } from 'node:sqlite'
 import { initDatabase, closeDatabase, getDatabase } from '../src/db/init.js'
 import { runMigrations } from '../src/db/migrations.js'
 import { MIGRATIONS, TABLES } from '../src/db/schema.js'
@@ -43,7 +45,7 @@ test('creates the database file and applies the initial schema', () => {
 test('records applied migrations in schema_migrations', () => {
   const db = initDatabase({ path: dbPath })
   const rows = db.prepare('SELECT id, name, applied_at FROM schema_migrations ORDER BY id').all()
-  assert.equal(rows.length, 7)
+  assert.equal(rows.length, 8)
   assert.equal(rows[0].id, 1)
   assert.equal(rows[0].name, 'create_initial_domains')
   assert.equal(rows[1].id, 2)
@@ -58,20 +60,18 @@ test('records applied migrations in schema_migrations', () => {
   assert.equal(rows[5].name, 'add_note_tags')
   assert.equal(rows[6].id, 7)
   assert.equal(rows[6].name, 'allow_skill_category_in_learning')
-  assert.ok(typeof rows[0].applied_at === 'string' && rows[0].applied_at.length > 0)
-  assert.ok(typeof rows[1].applied_at === 'string' && rows[1].applied_at.length > 0)
-  assert.ok(typeof rows[2].applied_at === 'string' && rows[2].applied_at.length > 0)
-  assert.ok(typeof rows[3].applied_at === 'string' && rows[3].applied_at.length > 0)
-  assert.ok(typeof rows[4].applied_at === 'string' && rows[4].applied_at.length > 0)
-  assert.ok(typeof rows[5].applied_at === 'string' && rows[5].applied_at.length > 0)
-  assert.ok(typeof rows[6].applied_at === 'string' && rows[6].applied_at.length > 0)
+  assert.equal(rows[7].id, 8)
+  assert.equal(rows[7].name, 'create_app_settings')
+  for (const row of rows) {
+    assert.ok(typeof row.applied_at === 'string' && row.applied_at.length > 0)
+  }
 })
 
 test('is idempotent when migrations are applied twice', () => {
   const db = initDatabase({ path: dbPath })
   runMigrations(db, MIGRATIONS)
   const rows = db.prepare('SELECT id FROM schema_migrations').all()
-  assert.equal(rows.length, 7)
+  assert.equal(rows.length, 8)
   assert.deepEqual(tableNames(db).sort(), [...TABLES, 'schema_migrations', 'app_meta'].sort())
 })
 
@@ -135,7 +135,7 @@ test('v5 upgrades a v1-v4 database additively and backfills nothing', () => {
   )
 
   const ids = db.prepare('SELECT id FROM schema_migrations ORDER BY id').all().map((r) => r.id)
-  assert.deepEqual(ids, [1, 2, 3, 4, 5, 6, 7])
+  assert.deepEqual(ids, [1, 2, 3, 4, 5, 6, 7, 8])
 })
 
 test('v5 category column is nullable and free-text (no CHECK vocabulary)', () => {
@@ -211,7 +211,7 @@ test('v6 upgrades a v1-v5 database additively and gives legacy notes an empty ta
   )
 
   const ids = db.prepare('SELECT id FROM schema_migrations ORDER BY id').all().map((r) => r.id)
-  assert.deepEqual(ids, [1, 2, 3, 4, 5, 6, 7])
+  assert.deepEqual(ids, [1, 2, 3, 4, 5, 6, 7, 8])
 })
 
 test('v6 tags column is a NOT NULL JSON-text array column defaulting to an empty array', () => {
@@ -267,4 +267,76 @@ test('v7 upgrades a v1-v6 database additively and permits skill category in lear
   const skill = db.prepare('SELECT * FROM learning WHERE id = ?').get('learn-skill')
   assert.equal(skill.title, 'System Design')
   assert.equal(skill.category, 'skill')
+})
+
+// --- Migration v8 create_app_settings + pre-migration safety backup ----------
+
+test('v8 upgrades a v1-v7 database, creates a verified pre-migration safety backup, and preserves existing rows', () => {
+  initDatabase({ path: dbPath, migrations: MIGRATIONS.filter((m) => m.id <= 7) })
+  const dbBefore = getDatabase()
+  dbBefore.prepare(
+    `INSERT INTO notes (id, title, content, createdAt, updatedAt, tags)
+     VALUES ('note-v7', 'Keep me', 'Existing user note', '2026-11-01T00:00:00.000Z', '2026-11-01T00:00:00.000Z', '["rtl"]')`,
+  ).run()
+  closeDatabase()
+
+  const recoveryDir = join(dir, 'recovery')
+  const dbAfter = initDatabase({ path: dbPath, recoveryDir })
+
+  // 1. Verify pre-migration safety backup exists and passes integrity_check
+  assert.ok(existsSync(recoveryDir), 'recovery folder must be created before migrating')
+  const backups = readdirSync(recoveryDir).filter((f) => f.startsWith('pre_migration_v7_to_v8_'))
+  assert.equal(backups.length, 1, 'expected exactly one pre-migration v7 -> v8 safety snapshot')
+
+  const backupDb = new DatabaseSync(join(recoveryDir, backups[0]))
+  const integrity = backupDb.prepare('PRAGMA integrity_check').get()
+  assert.equal(integrity.integrity_check, 'ok')
+  const backupMigrations = backupDb.prepare('SELECT id FROM schema_migrations ORDER BY id').all().map((r) => r.id)
+  assert.deepEqual(backupMigrations, [1, 2, 3, 4, 5, 6, 7], 'safety backup must reflect pre-migration v7 state')
+  backupDb.close()
+
+  // 2. Verify live DB upgraded cleanly & preserved existing records
+  assert.ok(tableNames(dbAfter).includes('app_settings'))
+  const note = dbAfter.prepare('SELECT * FROM notes WHERE id = ?').get('note-v7')
+  assert.equal(note.title, 'Keep me')
+  assert.equal(note.content, 'Existing user note')
+})
+
+test('v8 safely upgrades an isolated copy of the real v7 backend/data/huby.db preserving all records', () => {
+  const realDbPath = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'huby.db')
+  if (!existsSync(realDbPath)) return
+
+  const isoCopyPath = join(dir, 'isolated-real-huby.db')
+  copyFileSync(realDbPath, isoCopyPath)
+  if (existsSync(`${realDbPath}-wal`)) copyFileSync(`${realDbPath}-wal`, `${isoCopyPath}-wal`)
+  if (existsSync(`${realDbPath}-shm`)) copyFileSync(`${realDbPath}-shm`, `${isoCopyPath}-shm`)
+
+  // Read baseline counts & sample IDs from the isolated copy before running v8
+  const preDb = new DatabaseSync(isoCopyPath)
+  const coreTables = ['tasks', 'notes', 'resources', 'learning', 'library', 'profile']
+  const preCounts = Object.fromEntries(
+    coreTables.map((t) => [t, preDb.prepare(`SELECT COUNT(*) AS c FROM "${t}"`).get().c]),
+  )
+  preDb.close()
+
+  const recoveryDir = join(dir, 'real-copy-recovery')
+  const upgraded = initDatabase({ path: isoCopyPath, recoveryDir })
+
+  assert.ok(tableNames(upgraded).includes('app_settings'))
+  for (const t of coreTables) {
+    const postCount = upgraded.prepare(`SELECT COUNT(*) AS c FROM "${t}"`).get().c
+    assert.equal(postCount, preCounts[t], `Row count changed unexpectedly for ${t} during real v7->v8 copy test`)
+  }
+})
+
+test('aborts migration loudly before running DDL if pre-migration safety backup fails', () => {
+  const db = initDatabase({ path: dbPath, migrations: MIGRATIONS.filter((m) => m.id <= 7) })
+  const badRecoveryPath = join(dir, 'not-a-directory.txt')
+  // Create a regular file where recoveryDir wants a directory so mkdirSync/VACUUM INTO fails
+  copyFileSync(dbPath, badRecoveryPath)
+
+  assert.throws(() => {
+    runMigrations(db, MIGRATIONS, { dbPath, recoveryDir: join(badRecoveryPath, 'nested') })
+  })
+  assert.ok(!tableNames(db).includes('app_settings'), 'DDL must not run when safety backup fails')
 })

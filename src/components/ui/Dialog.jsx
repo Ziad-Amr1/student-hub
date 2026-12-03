@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
 import { X } from 'lucide-react'
 import { cx } from '../../utils/cx'
+import { useDocumentDir } from '../../hooks/useDocumentDir'
 
 // Shared modal primitive.
 //
@@ -15,7 +16,8 @@ import { cx } from '../../utils/cx'
 // focus"). Radix Dialog keeps the modal, its focus trap and its scroll lock
 // while leaving the portal chain interactive, which is what nested Radix
 // overlays require.
-export default function Dialog({ open, onClose, title, description, children, className }) {
+export default function Dialog({ open, onClose, title, description, children, className, dir }) {
+  const docDir = useDocumentDir()
   // A native <dialog> returned focus to whatever opened it. This Dialog is
   // controlled and its trigger belongs to the page, not to the primitive, so
   // Radix has no trigger to restore focus to and focus would fall to <body>.
@@ -50,6 +52,7 @@ export default function Dialog({ open, onClose, title, description, children, cl
             it swallow every click inside the dialog. */}
         <DialogPrimitive.Overlay className="fixed inset-0 bg-scrim z-(--z-dropdown)" />
         <DialogPrimitive.Content
+          dir={dir ?? docDir}
           className={cx(
             // Centering + responsive sizing are kept identical to the previous
             // native `<dialog>`: full-bleed width on small screens, capped at
@@ -59,7 +62,7 @@ export default function Dialog({ open, onClose, title, description, children, cl
             className
           )}
         >
-          <div className="bg-surface rounded-2xl border border-border shadow-lg overflow-hidden flex flex-col min-h-0 max-h-[inherit]">
+          <div className="concentric-outer [--concentric-outer-r:var(--radius-xl)] [--concentric-border:1px] [--concentric-pad:24px] bg-surface rounded-2xl border border-border shadow-lg overflow-hidden flex flex-col min-h-0 max-h-[inherit]">
             <header className="flex items-start justify-between gap-4 px-6 pt-6 pb-0 shrink-0">
               <div className="space-y-1 min-w-0">
                 <DialogPrimitive.Title asChild>

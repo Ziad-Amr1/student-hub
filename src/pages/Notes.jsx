@@ -323,7 +323,7 @@ export default function Notes() {
                       type="button"
                       onClick={() => removeTag(tag)}
                       aria-label={`Remove tag ${tag}`}
-                      className="!h-4 !w-4 !gap-0 !p-0 -mr-1"
+                      className="!h-4 !w-4 !gap-0 !p-0 -me-1"
                     >
                       <X className="w-3 h-3" aria-hidden="true" />
                     </Button>

@@ -1,12 +1,9 @@
 import * as PopoverPrimitive from '@radix-ui/react-popover'
 import { cx } from '../../utils/cx'
+import { useDocumentDir } from '../../hooks/useDocumentDir'
 
 // Shared shadcn-style Popover primitive (JS port of the shadcn/ui popover,
-// rebuilt on Huby tokens). Installed as part of the shared shadcn cleanup —
-// deliberately WITHOUT a consumer yet: no current UI is genuinely
-// popover-shaped (menus/dialogs stay native, filters are Selects). Overlays
-// layer on the `--z-dropdown` token like the Select listbox and the retired
-// StatusDropdown.
+// rebuilt on Huby tokens). Layers on `--z-dropdown` and respects document dir inside portals.
 
 function Popover({ ...props }) {
   return <PopoverPrimitive.Root data-slot="popover" {...props} />
@@ -16,15 +13,17 @@ function PopoverTrigger({ ...props }) {
   return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />
 }
 
-function PopoverContent({ className, align = 'center', sideOffset = 4, ...props }) {
+function PopoverContent({ className, align = 'center', sideOffset = 4, dir, ...props }) {
+  const docDir = useDocumentDir()
   return (
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Content
         data-slot="popover-content"
+        dir={dir ?? docDir}
         align={align}
         sideOffset={sideOffset}
         className={cx(
-          'z-(--z-dropdown) rounded-lg border border-border bg-surface text-foreground shadow-lg outline-none',
+          'z-(--z-dropdown) rounded-lg border border-border bg-popover text-popover-foreground shadow-lg outline-none',
           'data-[side=bottom]:mt-1 data-[side=top]:-mt-1',
           className
         )}

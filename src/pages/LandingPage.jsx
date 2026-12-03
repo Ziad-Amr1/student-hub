@@ -11,7 +11,7 @@ export default function LandingPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <a
-        className="absolute -top-full left-2 z-(--z-skip-link) py-2 px-4 bg-primary text-primary-foreground rounded-md no-underline font-medium focus:top-2"
+        className="absolute -top-full start-2 z-(--z-skip-link) py-2 px-4 bg-primary text-primary-foreground rounded-md no-underline font-medium focus:top-2"
         href="#main-content"
       >
         Skip to content

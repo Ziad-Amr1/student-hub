@@ -14,6 +14,7 @@ const SIZE_CLASSES = {
   sm: 'px-3 py-1 text-(--font-size-small)',
   md: 'px-4 py-2 text-(--font-size-body)',
   lg: 'px-6 py-3 text-(--font-size-body)',
+  icon: 'p-0',
 }
 
 const BASE_CLASSES =

@@ -11,12 +11,12 @@
 // SQL is confined to this module + the db layer (db/init.js, db/schema.js,
 // db/migrations.js); parameterized statements are used for every value.
 import { getDatabase } from '../db/init.js'
-import { JSON_COLUMNS } from '../db/schema.js'
+import { JSON_COLUMNS, JSON_COLUMN_DEFAULTS } from '../db/schema.js'
 
 function toDbValue(value) {
   if (value === undefined || value === null) return null
-  if (Array.isArray(value)) return JSON.stringify(value)
   if (typeof value === 'boolean') return value ? 1 : 0
+  if (typeof value === 'object') return JSON.stringify(value)
   return value
 }
 
@@ -24,6 +24,7 @@ export class SqliteStore {
   constructor(table) {
     this.table = table
     this.jsonColumns = JSON_COLUMNS[table] ?? []
+    this.jsonDefaults = JSON_COLUMN_DEFAULTS?.[table] ?? {}
   }
 
   get db() {
@@ -38,7 +39,11 @@ export class SqliteStore {
         try {
           row[column] = JSON.parse(value)
         } catch {
-          row[column] = []
+          const fallback = this.jsonDefaults[column]
+          row[column] =
+            fallback && typeof fallback === 'object' && !Array.isArray(fallback)
+              ? { ...fallback }
+              : []
         }
       }
     }

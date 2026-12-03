@@ -13,10 +13,13 @@ import {
 // asterisk next to the label. The form is submitted with `noValidate`, so the
 // browser never blocks submission on it — validation stays owned by the
 // application's field-level rules.
-export default function Input({ label, error, className, id, required, ...rest }) {
+const LTR_INPUT_TYPES = new Set(['email', 'url', 'number', 'date', 'time', 'datetime-local', 'tel'])
+
+export default function Input({ label, error, className, id, required, dir, type, ...rest }) {
   const generatedId = useId()
   const inputId = id ?? generatedId
   const errorId = `${inputId}-error`
+  const resolvedDir = dir ?? (LTR_INPUT_TYPES.has(type) ? undefined : 'auto')
 
   return (
     <div className={cx(FIELD_CLASSES, className)}>
@@ -31,8 +34,10 @@ export default function Input({ label, error, className, id, required, ...rest }
       </label>
       <input
         id={inputId}
+        type={type}
+        dir={resolvedDir}
         required={required}
-        className={cx(FIELD_CONTROL_CLASSES, error && FIELD_CONTROL_ERROR_CLASSES)}
+        className={cx(FIELD_CONTROL_CLASSES, 'text-start bidi-plaintext', error && FIELD_CONTROL_ERROR_CLASSES)}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
         {...rest}

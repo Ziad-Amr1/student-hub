@@ -71,7 +71,7 @@ export default function DayListView({
             </p>
           </div>
           <Button variant="outline" size="sm" onClick={() => onAddForDay(selectedDay)}>
-            <Plus className="h-3.5 w-3.5 mr-1" />
+            <Plus className="h-3.5 w-3.5 me-1" />
             Add Class
           </Button>
         </div>

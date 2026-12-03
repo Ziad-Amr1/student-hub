@@ -1,0 +1,71 @@
+{
+  "title": "Settings",
+  "description": "Personalize appearance, language, and optional modules without complicating your workspace.",
+  "syncing": "Syncing settings...",
+  "savedToast": "Preferences saved",
+  "saveError": "Could not sync settings with server: {{message}}",
+  "appearance": {
+    "title": "Appearance",
+    "description": "Control color theme, reading font, and interface scale.",
+    "themeLabel": "Theme",
+    "themeSystem": "System Default",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeResolvedHint": "Currently displaying {{mode}} mode.",
+    "fontLabel": "Font Family",
+    "fontDefault": "Default (System UI)",
+    "fontArabic": "IBM Plex Sans Arabic",
+    "fontEditorial": "Editorial Serif",
+    "fontMono": "Monospace",
+    "fontSizeLabel": "Font Size",
+    "fontSizeSm": "Compact (14px)",
+    "fontSizeMd": "Standard (16px)",
+    "fontSizeLg": "Comfortable (17.5px)",
+    "previewTitle": "Typography & Mixed-Direction Preview",
+    "previewProse": "Study note example: مراجعة خوارزميات هياكل البيانات (Data Structures) before tomorrow's lecture.",
+    "previewMetaLabel": "Technical identifier & link direction:"
+  },
+  "language": {
+    "title": "Language & Localization",
+    "description": "Switch interface language with automatic LTR/RTL layout direction and localized formatting.",
+    "selectLabel": "Application Language",
+    "optionSystem": "System Default",
+    "optionEn": "English",
+    "optionAr": "العربية (Arabic)",
+    "activeLocale": "Active locale",
+    "activeDirection": "Layout direction",
+    "numberSampleLabel": "Localized number sample",
+    "dateSampleLabel": "Localized date sample",
+    "userDataNote": "Your saved notes, tasks, and course titles stay exactly as you wrote them when switching languages."
+  },
+  "features": {
+    "title": "Optional Modules",
+    "description": "Activate only the tools you need. Disabling a module hides it from navigation and widgets without deleting any saved data.",
+    "enabledSummary_zero": "0 optional modules active",
+    "enabledSummary_one": "{{count}} optional module active",
+    "enabledSummary_other": "{{count}} optional modules active",
+    "dependenciesLabel": "Requires:",
+    "optionalLinkLabel": "Optional link:",
+    "standaloneNote": "Works independently",
+    "toggleAria": "Toggle {{name}}",
+    "resetButton": "Restore Defaults",
+    "futureBadge": "Coming in next stage"
+  },
+  "data": {
+    "title": "Data & Backup",
+    "description": "Manage exports, local backups, and workspace recovery tools.",
+    "portabilityLink": "Open Data Portability in Profile",
+    "stageNotice": "Your database migrations automatically capture pre-upgrade safety snapshots in backend recovery storage. Full versioned ZIP backup, preview, merge, and rollback workflows will be added cleanly in the next stage."
+  },
+  "unsaved": {
+    "message": "You have unsaved changes",
+    "cancel": "Cancel",
+    "save": "Save Changes",
+    "saving": "Saving...",
+    "dialogTitle": "Unsaved changes",
+    "dialogMessage": "You have unsaved changes. If you leave now, your changes will be discarded.",
+    "keepEditing": "Keep Editing",
+    "discardChanges": "Discard Changes",
+    "validationError": "Please review your settings before saving: {{message}}"
+  }
+}

@@ -73,14 +73,14 @@ export default function DayInspector({
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{overdueTasks.length} Overdue Task{overdueTasks.length > 1 ? 's' : ''}</span>
           </div>
-          <div className="flex flex-col gap-1.5 pl-5">
+          <div className="flex flex-col gap-1.5 ps-5">
             {overdueTasks.slice(0, 3).map((t) => (
               <div key={t.id} className="flex items-center justify-between text-[11px] gap-2">
                 <span className="truncate text-foreground font-medium">{t.title}</span>
                 <button
                   type="button"
                   onClick={() => onRescheduleTask(t.id, formatDateKey(new Date()))}
-                  className="text-rose-500 hover:underline font-bold shrink-0 cursor-pointer"
+                  className="text-rose-600 dark:text-rose-400 hover:underline font-bold shrink-0 cursor-pointer"
                 >
                   Move to today
                 </button>
@@ -150,10 +150,10 @@ export default function DayInspector({
                     className={cx(
                       'text-[10px] font-mono uppercase font-bold px-1.5 py-0.5 rounded-sm border shrink-0',
                       task.priority === 'high'
-                        ? 'border-rose-500/30 text-rose-500 bg-rose-500/10'
+                        ? 'border-rose-500/30 text-rose-600 dark:text-rose-400 bg-rose-500/10'
                         : task.priority === 'medium'
-                          ? 'border-amber-500/30 text-amber-500 bg-amber-500/10'
-                          : 'border-blue-500/30 text-blue-500 bg-blue-500/10'
+                          ? 'border-amber-500/30 text-amber-600 dark:text-amber-400 bg-amber-500/10'
+                          : 'border-blue-500/30 text-blue-600 dark:text-blue-400 bg-blue-500/10'
                     )}
                   >
                     {task.priority}

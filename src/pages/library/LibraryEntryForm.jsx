@@ -238,7 +238,7 @@ export default function LibraryEntryForm({
           <span>Add a new Resource entry for this book</span>
         </label>
         {alsoResource && (
-          <div className="pl-6">
+          <div className="ps-6">
             <Input
               id={LIBRARY_FIELD_IDS.resourceUrl}
               label="Resource URL"
@@ -285,7 +285,7 @@ export default function LibraryEntryForm({
           <span>Add this book as a learning goal</span>
         </label>
         {alsoLearning && (
-          <div className="pl-6">
+          <div className="ps-6">
             <p className="text-body-small text-foreground">
               Created as{' '}
               <span className="font-semibold">{LEARNING_STATUS_LABELS[seedStatus]}</span> at{' '}

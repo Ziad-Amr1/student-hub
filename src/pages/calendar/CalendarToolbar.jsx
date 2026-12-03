@@ -35,21 +35,21 @@ export default function CalendarToolbar({
         <div className="flex items-center gap-1">
           <Button
             variant="ghost"
-            size="sm"
+            size="icon"
             onClick={onPrevMonth}
             aria-label="Previous month"
-            className="h-8 w-8 p-0"
+            className="h-8 w-8"
           >
-            <ChevronLeft className="h-4 w-4" />
+            <ChevronLeft className="h-4 w-4 rtl:scale-x-[-1]" />
           </Button>
           <Button
             variant="ghost"
-            size="sm"
+            size="icon"
             onClick={onNextMonth}
             aria-label="Next month"
-            className="h-8 w-8 p-0"
+            className="h-8 w-8"
           >
-            <ChevronRight className="h-4 w-4" />
+            <ChevronRight className="h-4 w-4 rtl:scale-x-[-1]" />
           </Button>
           <Button
             variant="outline"
@@ -65,11 +65,11 @@ export default function CalendarToolbar({
       {/* View Switcher, Filters & Action */}
       <div className="flex flex-wrap items-center gap-2">
         {/* View Toggle */}
-        <div className="flex items-center rounded-lg border border-border bg-surface-muted p-0.5">
+        <div className="concentric-outer [--concentric-outer-r:10px] [--concentric-border:1px] [--concentric-pad:2px] flex items-center rounded-[10px] border border-border bg-surface-muted p-0.5">
           <button
             type="button"
             onClick={() => onViewModeChange('month')}
-            className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 text-caption font-semibold transition-colors cursor-pointer ${
+            className={`concentric-inner flex items-center gap-1.5 px-2.5 py-1 text-caption font-semibold transition-colors cursor-pointer ${
               viewMode === 'month'
                 ? 'bg-surface text-foreground shadow-xs'
                 : 'text-muted-foreground hover:text-foreground'
@@ -81,7 +81,7 @@ export default function CalendarToolbar({
           <button
             type="button"
             onClick={() => onViewModeChange('agenda')}
-            className={`flex items-center gap-1.5 rounded-md px-2.5 py-1 text-caption font-semibold transition-colors cursor-pointer ${
+            className={`concentric-inner flex items-center gap-1.5 px-2.5 py-1 text-caption font-semibold transition-colors cursor-pointer ${
               viewMode === 'agenda'
                 ? 'bg-surface text-foreground shadow-xs'
                 : 'text-muted-foreground hover:text-foreground'

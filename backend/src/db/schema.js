@@ -6,15 +6,24 @@
 // JSON-array model fields are stored as JSON TEXT and round-tripped by the
 // Store (see JSON_COLUMNS).
 
-export const TABLES = ['tasks', 'notes', 'resources', 'learning', 'library', 'profile']
+export const TABLES = ['tasks', 'notes', 'resources', 'learning', 'library', 'profile', 'app_settings']
 
-// table → JSON-array columns the Store must serialize/deserialize. Only model
-// fields that ARE arrays appear here; every other column is scalar.
+// table → JSON columns (arrays or objects) the Store must serialize/deserialize.
+// Every other column is scalar.
 export const JSON_COLUMNS = {
   notes: ['tags'],
   learning: ['relatedNotes', 'relatedResources'],
   library: ['quotes', 'relatedResourceIds', 'relatedLearningIds'],
   profile: ['skills'],
+  app_settings: ['enabledFeatures', 'dashboardLayout', 'moduleConfigs'],
+}
+
+export const JSON_COLUMN_DEFAULTS = {
+  app_settings: {
+    enabledFeatures: {},
+    dashboardLayout: [],
+    moduleConfigs: {},
+  },
 }
 
 const INITIAL_SCHEMA_SQL = [
@@ -236,6 +245,33 @@ export const MIGRATIONS = [
         INSERT INTO learning_upgrade SELECT * FROM learning;
         DROP TABLE learning;
         ALTER TABLE learning_upgrade RENAME TO learning;
+      `)
+    },
+  },
+  {
+    // Application settings singleton (Stage 2). Stores language/direction preference,
+    // theme, font, fontSize, onboarding state, enabled optional feature flags,
+    // dashboard layout metadata, and per-module configuration JSON.
+    id: 8,
+    name: 'create_app_settings',
+    up: (db) => {
+      db.exec(`
+        CREATE TABLE app_settings (
+          id                  TEXT PRIMARY KEY CHECK (id = 'settings'),
+          language            TEXT NOT NULL DEFAULT 'system'
+                                CHECK (language IN ('system', 'en', 'ar')),
+          theme               TEXT NOT NULL DEFAULT 'system'
+                                CHECK (theme IN ('system', 'light', 'dark')),
+          font                TEXT NOT NULL DEFAULT 'default'
+                                CHECK (font IN ('default', 'arabic', 'editorial', 'mono')),
+          fontSize            TEXT NOT NULL DEFAULT 'md'
+                                CHECK (fontSize IN ('sm', 'md', 'lg')),
+          onboardingCompleted INTEGER NOT NULL DEFAULT 0 CHECK (onboardingCompleted IN (0, 1)),
+          enabledFeatures     TEXT NOT NULL DEFAULT '{}',
+          dashboardLayout     TEXT NOT NULL DEFAULT '[]',
+          moduleConfigs       TEXT NOT NULL DEFAULT '{}',
+          updatedAt           TEXT NOT NULL
+        )
       `)
     },
   },

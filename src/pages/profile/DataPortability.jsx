@@ -231,7 +231,7 @@ export default function DataPortability() {
 
           <div className="pt-2">
             <Button onClick={handleExportWorkspace} variant="primary" size="sm" className="w-full sm:w-auto">
-              <Download className="w-4 h-4 mr-2" />
+              <Download className="w-4 h-4 me-2" />
               <span>Export Workspace (.json)</span>
             </Button>
           </div>
@@ -252,7 +252,7 @@ export default function DataPortability() {
 
           <div className="pt-2">
             <Button onClick={handleExportNotes} variant="secondary" size="sm" className="w-full sm:w-auto">
-              <FileText className="w-4 h-4 mr-2" />
+              <FileText className="w-4 h-4 me-2" />
               <span>Export All Notes (.md)</span>
             </Button>
           </div>
@@ -286,7 +286,7 @@ export default function DataPortability() {
             onClick={() => fileInputRef.current?.click()}
             disabled={importState.isImporting}
           >
-            <Upload className="w-4 h-4 mr-2" />
+            <Upload className="w-4 h-4 me-2" />
             <span>Choose Backup File</span>
           </Button>
 
@@ -333,12 +333,12 @@ export default function DataPortability() {
               >
                 {importState.isImporting ? (
                   <>
-                    <RefreshCw className="w-4 h-4 mr-2 animate-spin" />
+                    <RefreshCw className="w-4 h-4 me-2 animate-spin" />
                     <span>Restoring data...</span>
                   </>
                 ) : (
                   <>
-                    <CheckCircle2 className="w-4 h-4 mr-2" />
+                    <CheckCircle2 className="w-4 h-4 me-2" />
                     <span>Confirm & Restore Data</span>
                   </>
                 )}

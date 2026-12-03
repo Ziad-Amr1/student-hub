@@ -1,5 +1,7 @@
-import { Route, Routes } from 'react-router-dom'
+import { useMemo } from 'react'
+import { createBrowserRouter, Outlet, RouterProvider } from 'react-router-dom'
 import AppShell from './components/layout/AppShell'
+import ScrollToTop from './components/layout/ScrollToTop'
 import LandingPage from './pages/LandingPage'
 import Dashboard from './pages/Dashboard'
 import Tasks from './pages/Tasks'
@@ -11,25 +13,49 @@ import Resources from './pages/Resources'
 import Library from './pages/Library'
 import Learning from './pages/Learning'
 import Profile from './pages/Profile'
+import Settings from './pages/Settings'
 import NotFound from './pages/NotFound'
 
-export default function App() {
+function RootLayout() {
   return (
-    <Routes>
-      <Route path="/" element={<LandingPage />} />
-      <Route element={<AppShell />}>
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/tasks" element={<Tasks />} />
-        <Route path="/calendar" element={<Calendar />} />
-        <Route path="/schedule" element={<Schedule />} />
-        <Route path="/focus" element={<Focus />} />
-        <Route path="/notes" element={<Notes />} />
-        <Route path="/resources" element={<Resources />} />
-        <Route path="/library" element={<Library />} />
-        <Route path="/learning" element={<Learning />} />
-        <Route path="/profile" element={<Profile />} />
-      </Route>
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+    <>
+      <ScrollToTop />
+      <Outlet />
+    </>
   )
+}
+
+export const appRoutes = [
+  {
+    element: <RootLayout />,
+    children: [
+      { path: '/', element: <LandingPage /> },
+      {
+        element: <AppShell />,
+        children: [
+          { path: '/dashboard', element: <Dashboard /> },
+          { path: '/tasks', element: <Tasks /> },
+          { path: '/calendar', element: <Calendar /> },
+          { path: '/schedule', element: <Schedule /> },
+          { path: '/focus', element: <Focus /> },
+          { path: '/notes', element: <Notes /> },
+          { path: '/resources', element: <Resources /> },
+          { path: '/library', element: <Library /> },
+          { path: '/learning', element: <Learning /> },
+          { path: '/profile', element: <Profile /> },
+          { path: '/settings', element: <Settings /> },
+        ],
+      },
+      { path: '*', element: <NotFound /> },
+    ],
+  },
+]
+
+export function createAppRouter(basename = import.meta.env.BASE_URL) {
+  return createBrowserRouter(appRoutes, { basename })
+}
+
+export default function App() {
+  const router = useMemo(() => createAppRouter(), [])
+  return <RouterProvider router={router} />
 }

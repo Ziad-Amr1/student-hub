@@ -9,7 +9,7 @@ export default function ScrollToTop() {
     if (navigationType !== 'POP') {
       window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
     }
-  }, [pathname])
+  }, [pathname, navigationType])
 
   return null
 }

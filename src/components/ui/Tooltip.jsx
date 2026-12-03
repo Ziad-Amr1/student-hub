@@ -1,5 +1,6 @@
 import * as TooltipPrimitive from '@radix-ui/react-tooltip'
 import { cx } from '../../utils/cx'
+import { useDocumentDir } from '../../hooks/useDocumentDir'
 
 // Shared shadcn-style Tooltip primitive (JS port of the shadcn/ui tooltip,
 // rebuilt on Huby tokens). Adopted on the icon-only card action buttons
@@ -24,11 +25,13 @@ function TooltipTrigger({ ...props }) {
   return <TooltipPrimitive.Trigger data-slot="tooltip-trigger" {...props} />
 }
 
-function TooltipContent({ className, sideOffset = 4, ...props }) {
+function TooltipContent({ className, sideOffset = 4, dir, ...props }) {
+  const docDir = useDocumentDir()
   return (
     <TooltipPrimitive.Portal>
       <TooltipPrimitive.Content
         data-slot="tooltip-content"
+        dir={dir ?? docDir}
         sideOffset={sideOffset}
         className={cx(
           'z-(--z-dropdown) rounded-md bg-foreground px-2.5 py-1 text-caption text-background shadow-md',

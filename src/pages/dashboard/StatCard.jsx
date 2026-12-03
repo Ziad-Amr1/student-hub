@@ -4,7 +4,7 @@ import Badge from '../../components/ui/Badge'
 export default function StatCard({ label, value, badge, Icon, className }) {
   return (
     <Card className={className}>
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="flex items-center gap-2 font-medium text-body-small text-muted-foreground">
           {Icon && (
             <Icon

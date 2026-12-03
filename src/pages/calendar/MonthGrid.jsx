@@ -120,7 +120,7 @@ export default function MonthGrid({
                 })}
 
                 {dateTasks.length > 3 && (
-                  <span className="text-[10px] font-mono font-medium text-muted-foreground pl-1">
+                  <span className="text-[10px] font-mono font-medium text-muted-foreground ps-1">
                     +{dateTasks.length - 3} more
                   </span>
                 )}

@@ -1,0 +1,21 @@
+{
+  "greetingMorning": "Good morning",
+  "greetingAfternoon": "Good afternoon",
+  "greetingEvening": "Good evening",
+  "subtitle": "Your learning at a glance.",
+  "statsAria": "Task statistics",
+  "recentActivityAria": "Recent tasks and learning progress",
+  "heatmapAria": "Study consistency heatmap",
+  "scratchpadAria": "Quick scratchpad",
+  "stats": {
+    "total": "Total tasks",
+    "unstarted": "Unstarted",
+    "inProgress": "In progress",
+    "completed": "Completed",
+    "activeBadge": "active",
+    "keepGoingBadge": "keep going"
+  },
+  "tasksSummary_zero": "No tasks yet",
+  "tasksSummary_one": "{{count}} task tracked",
+  "tasksSummary_other": "{{count}} tasks tracked"
+}

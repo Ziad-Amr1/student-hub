@@ -52,14 +52,14 @@ export default function TaskCard({ task, onEdit, onUpdateStatus, onDelete }) {
     <Card
       className={cx(
         'group p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4',
-        'border-l-2 transition-[border-color,background-color]',
+        'border-s-2 transition-[border-color,background-color]',
         statusVisual.borderClass,
         statusVisual.bgClass
       )}
     >
       <div className="space-y-1 w-full flex-1 min-w-0">
         <div className="flex items-center gap-2 flex-wrap">
-          <h3 className="text-base font-bold text-foreground truncate">{task.title}</h3>
+          <h3 dir="auto" className="text-base font-bold text-foreground truncate">{task.title}</h3>
           <Badge variant={PRIORITY_VARIANT[task.priority] ?? 'outline'}>{task.priority}</Badge>
           <Badge variant={statusVisual.badgeVariant}>
             {TASK_STATUS_LABELS[status] ?? status}
@@ -67,7 +67,7 @@ export default function TaskCard({ task, onEdit, onUpdateStatus, onDelete }) {
           {task.category && <Badge variant="secondary">{task.category}</Badge>}
         </div>
         {task.description && (
-          <p className="text-body-small text-muted-foreground">{task.description}</p>
+          <p dir="auto" className="text-body-small text-muted-foreground">{task.description}</p>
         )}
         {due && (
           <span className={`text-caption block pt-1 ${DUE_TONE_CLASS[due.tone]}`}>
