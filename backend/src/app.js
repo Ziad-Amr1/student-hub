@@ -13,6 +13,7 @@ import focusRoutes from './routes/focus.js'
 import backupRoutes from './routes/backups.js'
 import { notFound } from './middleware/notFound.js'
 import { errorHandler } from './middleware/errorHandler.js'
+import { maintenanceMiddleware } from './middleware/maintenance.js'
 
 const app = express()
 
@@ -24,6 +25,8 @@ app.use(morgan('dev'))
 app.get('/api/health', (req, res) => {
   res.status(200).json({ success: true, message: 'API is up and running.' })
 })
+
+app.use(maintenanceMiddleware)
 
 app.use('/api/tasks', taskRoutes)
 app.use('/api/notes', noteRoutes)

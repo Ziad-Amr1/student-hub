@@ -76,9 +76,20 @@ export function createBackup({ dbPath, note } = {}) {
     rmSync(tmpDbPath, { force: true })
   }
 
+  const existingTables = new Set(
+    db
+      .prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'")
+      .all()
+      .map((r) => r.name)
+  )
+  const dbVersion = existingTables.has('schema_migrations')
+    ? db.prepare('SELECT MAX(id) AS v FROM schema_migrations').get()?.v
+    : null
+
   const workspace = {}
   const recordCounts = {}
   for (const table of TABLES) {
+    if (!existingTables.has(table)) continue
     const rows = db.prepare(`SELECT * FROM "${table}"`).all()
     workspace[table] = rows
     recordCounts[table] = rows.length
@@ -107,7 +118,7 @@ export function createBackup({ dbPath, note } = {}) {
   const manifest = buildManifest({
     backupId,
     createdAt: now.toISOString(),
-    schemaVersion: currentSchemaVersion(),
+    schemaVersion: Number.isInteger(dbVersion) && dbVersion > 0 ? dbVersion : currentSchemaVersion(),
     recordCounts,
     db: {
       path: 'data/huby.snapshot.db',

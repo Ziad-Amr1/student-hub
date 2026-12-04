@@ -1,14 +1,15 @@
 import 'dotenv/config'
 import { initDatabase } from './src/db/init.js'
 import { runLegacyJsonMigration } from './src/db/legacyMigration.js'
+import { recoverPendingOperations } from './src/backup/restore.js'
 import app from './src/app.js'
 
 const PORT = process.env.PORT || 5000
 
-// Startup order (S2 contract): open the SQLite database and apply pending
-// schema migrations, then migrate the legacy JSON domain files into it. The
-// server must NOT listen until the database is fully migrated and verified —
-// a failed migration refuses to start rather than serving incomplete data.
+// Startup order (S2 + Stage 3 contract): recover any interrupted filesystem/DB
+// restore BEFORE opening the live DB, then apply pending schema migrations and
+// legacy JSON migration. The server must NOT listen until verified.
+recoverPendingOperations()
 initDatabase()
 try {
   runLegacyJsonMigration()

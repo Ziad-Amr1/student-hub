@@ -3,15 +3,15 @@
 // envelope parsing. Components must NOT call fetch directly — they use the
 // domain modules in src/api and the remote-state hook useRemote.
 
-const BASE_URL = import.meta.env?.VITE_API_URL ?? 'http://localhost:5000/api'
+export const BASE_URL = import.meta.env?.VITE_API_URL ?? 'http://localhost:5000/api'
 
-async function request(path, { method = 'GET', body } = {}) {
+async function executeRequest(path, { method = 'GET', headers, rawBody, isJson = true } = {}) {
   let response
   try {
     response = await fetch(`${BASE_URL}${path}`, {
       method,
-      headers: body ? { 'Content-Type': 'application/json' } : undefined,
-      body: body ? JSON.stringify(body) : undefined,
+      headers: isJson && rawBody !== undefined ? { 'Content-Type': 'application/json', ...headers } : headers,
+      body: isJson && rawBody !== undefined ? JSON.stringify(rawBody) : rawBody,
     })
   } catch (cause) {
     // A thrown fetch (connection refused, DNS failure, mixed-content block on
@@ -41,9 +41,19 @@ async function request(path, { method = 'GET', body } = {}) {
   return json.data
 }
 
+function request(path, { method = 'GET', body } = {}) {
+  return executeRequest(path, { method, rawBody: body, isJson: true })
+}
+
+export function requestRaw(path, { method = 'POST', headers, body } = {}) {
+  return executeRequest(path, { method, headers, rawBody: body, isJson: false })
+}
+
 export const apiClient = {
+  baseUrl: BASE_URL,
   get: (path) => request(path),
   post: (path, body) => request(path, { method: 'POST', body }),
   put: (path, body) => request(path, { method: 'PUT', body }),
   delete: (path) => request(path, { method: 'DELETE' }),
+  postRaw: (path, opts) => requestRaw(path, { method: 'POST', ...opts }),
 }
